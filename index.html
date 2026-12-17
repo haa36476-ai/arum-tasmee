@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افتحي الرقم… وأسمعينا! — رحلة تسميع سورة الروم</title>
+<meta name="description" content="فعالية تسميع تفاعلية لسورة الروم لـ 12 طالبة — افتحي الرقم وأسمعينا">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<style>
+:root{
+  --beige:#F7F2E7; --beige2:#EFE7D6; --cream:#FFFCF5;
+  --olive-d:#4A552E; --olive:#6E7F45; --olive-l:#93A468;
+  --gold:#C6A15B; --gold-d:#A5822F; --gold-l:#E7D7B0;
+  --ink:#3B3B2E;
+  --ui:'Dubai','Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  --quran:'Arabic Typesetting','Amiri','Traditional Arabic',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--beige);color:var(--ink);font-family:var(--ui);min-height:100vh;overflow-x:hidden}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ring{position:absolute;border-radius:50%;border:16px solid var(--gold-l);opacity:.55}
+.r1{width:420px;height:420px;top:-190px;right:-170px}
+.r2{width:540px;height:540px;bottom:-260px;left:-210px}
+.st{position:absolute;background:var(--gold);opacity:.8;
+  clip-path:polygon(50% 0%,60.3% 25.1%,85.4% 14.6%,74.9% 39.7%,100% 50%,74.9% 60.3%,85.4% 85.4%,60.3% 74.9%,50% 100%,39.7% 74.9%,14.6% 85.4%,25.1% 60.3%,0% 50%,25.1% 39.7%,14.6% 14.6%,39.7% 25.1%)}
+.d1{width:30px;height:30px;top:66px;left:52px;background:var(--olive-l)}
+.d2{width:24px;height:24px;top:120px;right:70px}
+.d3{width:34px;height:34px;bottom:96px;right:120px;background:var(--olive-l)}
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:18px 16px 104px}
+.view{display:none}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.view-head{background:var(--olive-d);color:#fff;border-radius:16px;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 4px 0 var(--gold);margin-bottom:18px}
+.view-head h2{font-size:clamp(20px,3vw,30px);font-weight:700}
+.head-pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:var(--cream);color:var(--olive-d);border:1.5px solid var(--gold-l);
+  border-radius:999px;padding:7px 16px;font-weight:700;font-size:15px;white-space:nowrap}
+.pill.gold{background:var(--gold);border-color:transparent}
+.pill.link{cursor:pointer;font-family:var(--ui)}
+.pill.link:hover{background:#fff}
+
+.panel{background:var(--cream);border:2.5px solid var(--gold);border-radius:22px;
+  padding:clamp(20px,4vw,44px);text-align:center;box-shadow:0 10px 30px rgba(74,85,46,.08)}
+.basmala{font-family:var(--quran);color:var(--gold-d);font-size:clamp(18px,2.6vw,27px)}
+.cover h1{font-size:clamp(30px,6vw,58px);color:var(--olive-d);margin:16px 0 8px;line-height:1.4}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
+.divider .line{width:min(160px,26vw);height:3px;background:var(--gold);border-radius:3px}
+.cover h2{color:var(--gold-d);font-size:clamp(20px,3.6vw,32px);margin:8px 0}
+.meta{color:var(--olive);font-size:clamp(14px,2vw,18px);margin-top:14px}
+.center{text-align:center}
+.mt{margin-top:20px}
+.hint{color:var(--olive);text-align:center;font-size:15px;margin-top:14px}
+
+.btn{background:var(--olive);color:#fff;border:2px solid var(--gold);border-radius:14px;
+  padding:12px 26px;font-family:var(--ui);font-size:17px;font-weight:700;cursor:pointer;transition:.18s}
+.btn:hover{background:var(--olive-d);transform:translateY(-2px);box-shadow:0 6px 16px rgba(74,85,46,.25)}
+.btn:active{transform:translateY(0)}
+.btn.big{font-size:clamp(18px,2.6vw,23px);padding:14px 42px;border-radius:18px}
+.btn.ghost{background:var(--cream);color:var(--olive-d)}
+.btn.ghost:hover{background:#fff}
+
+.step{display:flex;align-items:center;gap:14px;background:var(--cream);border:1.5px solid var(--gold-l);
+  border-radius:16px;padding:14px 18px;margin-bottom:13px;font-size:clamp(16px,2.3vw,21px);color:var(--olive-d)}
+.step .n{flex:0 0 46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;
+  font-weight:700;display:grid;place-items:center;font-size:21px}
+.note{background:var(--beige2);border:1.5px solid var(--gold-l);border-radius:16px;
+  padding:15px 18px;text-align:center;font-size:clamp(15px,2vw,18px);color:var(--olive-d)}
+.row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.row .note{flex:1 1 320px}
+.row .btn{flex:0 0 auto;align-self:stretch}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{position:relative;background:none;border:none;padding:0;font-family:var(--ui);font-weight:800;
+  color:#fff;font-size:clamp(30px,7vw,44px);cursor:pointer;transition:.18s;display:block}
+.card .heart-wrap{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:100/96}
+.card .heart{position:absolute;inset:0;width:100%;height:100%;
+  filter:drop-shadow(0 6px 14px rgba(74,85,46,.25))}
+.card .num{position:relative;z-index:1;line-height:1;text-shadow:0 2px 6px rgba(74,85,46,.35)}
+.card:hover,.card:focus{transform:translateY(-5px) scale(1.03);outline:none}
+.card:hover .heart{filter:drop-shadow(0 14px 24px rgba(74,85,46,.32)) brightness(1.07)}
+.card:active{transform:scale(.96)}
+/* القلب المستخدم في رحلة السورة */
+.card.used{opacity:.42;pointer-events:none;cursor:default}
+.card .num{grid-area:1/1}
+.card .tick{display:none;grid-area:1/1;position:relative;z-index:1;
+  font-size:clamp(30px,7vw,44px);font-weight:800;color:#fff;
+  text-shadow:0 2px 6px rgba(74,85,46,.35)}
+.card.used .num{display:none}
+.card.used .tick{display:block}
+.pill[hidden]{display:none}
+
+.range-panel{background:var(--cream);border:2.5px solid var(--gold);border-radius:22px;
+  padding:clamp(24px,5vw,54px) clamp(16px,4vw,40px);min-height:44vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(10px,2.4vw,22px);box-shadow:0 10px 30px rgba(74,85,46,.08)}
+.r-label{color:var(--gold-d);font-weight:700;font-size:clamp(14px,2.1vw,20px);letter-spacing:2px}
+.range{display:flex;align-items:baseline;justify-content:center;gap:.3em;line-height:1.2}
+.range .pre{font-size:clamp(22px,4vw,38px);font-weight:800;color:var(--gold-d)}
+.range .num{font-size:clamp(46px,10vw,96px);font-weight:800;color:var(--olive-d)}
+.r-hint{color:var(--olive);font-size:clamp(15px,2.4vw,24px);text-align:center}
+.t-bottom{display:flex;justify-content:center;margin-top:18px}
+
+.done-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.done-grid{grid-template-columns:1fr}}
+.done{background:var(--cream);border:1.5px solid var(--gold-l);border-radius:16px;padding:16px 20px}
+.done .lbl{color:var(--gold-d);font-size:14px;font-weight:700}
+.done .begin{font-family:var(--quran);font-size:clamp(17px,2.3vw,23px);color:var(--olive-d);margin:8px 0 10px;line-height:1.9}
+.dots{color:var(--gold);font-size:19px;letter-spacing:3px}
+
+.table-wrap{overflow-x:auto;border-radius:16px;border:2px solid var(--gold);background:var(--cream)}
+table.score{width:100%;border-collapse:collapse;min-width:620px}
+table.score th{background:var(--olive-d);color:#fff;padding:13px 8px;font-size:16px}
+table.score td{padding:7px 8px;border-top:1px solid var(--gold-l);text-align:center;font-size:16px;color:var(--olive-d)}
+table.score tbody tr:nth-child(odd) td{background:var(--cream)}
+table.score tbody tr:nth-child(even) td{background:var(--beige2)}
+input.name{border:none;background:transparent;font-family:var(--ui);font-size:16px;text-align:center;
+  width:100%;color:var(--ink);border-bottom:1px dashed var(--gold-l);padding:5px 4px}
+input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
+.stars{display:flex;gap:5px;justify-content:center;direction:ltr}
+.stars button{border:none;background:none;cursor:pointer;font-size:23px;color:#D9D2C2;padding:0;
+  line-height:1;transition:.15s}
+.stars button.on{color:var(--gold)}
+.stars button:hover{transform:scale(1.3)}
+.badge{display:inline-block;min-width:34px;background:var(--beige2);border:1px solid var(--gold-l);
+  border-radius:999px;padding:3px 10px;font-weight:700;color:var(--olive-d)}
+
+.quote{font-size:clamp(19px,3.1vw,30px);color:var(--olive-d);font-weight:700;text-align:center;line-height:1.75}
+.msgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:760px){.msgs{grid-template-columns:1fr}}
+.msg{background:var(--cream);border:1.5px solid var(--gold-l);border-radius:18px;padding:20px 18px;text-align:center}
+.msg .st{position:static;display:inline-block;width:40px;height:40px;opacity:1}
+.msg h3{color:var(--gold-d);font-size:19px;margin:10px 0 8px}
+.msg p{font-family:var(--quran);font-size:17px;line-height:1.95;color:var(--olive-d)}
+
+.nav{position:fixed;bottom:0;right:0;left:0;z-index:9;background:rgba(74,85,46,.97);
+  border-top:3px solid var(--gold);display:flex;justify-content:center;align-items:center;
+  gap:4px;padding:8px 8px;flex-wrap:wrap}
+.nav button{background:none;border:none;color:#EFE7D6;font-family:var(--ui);font-size:15px;
+  font-weight:600;padding:9px 13px;border-radius:10px;cursor:pointer;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav button.active{background:var(--gold);color:var(--olive-d)}
+.nav .snd{font-size:17px;padding:7px 11px}
+
+/* ===== صفحة شرح السورة ===== */
+.t-cover{background:var(--cream);border:2.5px solid var(--gold);border-radius:22px;
+  padding:clamp(22px,4vw,40px);text-align:center;box-shadow:0 10px 30px rgba(74,85,46,.08)}
+.t-cover h1{font-size:clamp(24px,4.4vw,42px);color:var(--olive-d);line-height:1.5}
+.t-cover .sub{color:var(--gold-d);font-weight:700;font-size:clamp(15px,2.3vw,20px);margin-top:10px}
+.t-sec{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,3vw,34px);align-items:center;
+  background:var(--cream);border:1.5px solid var(--gold-l);border-radius:22px;
+  padding:clamp(16px,3vw,30px);margin-top:20px;box-shadow:0 8px 24px rgba(74,85,46,.06)}
+.t-sec.flip .t-txt{order:2}
+.t-sec h3{color:var(--olive-d);font-size:clamp(18px,2.8vw,26px);margin-bottom:10px;
+  display:flex;align-items:center;gap:10px}
+.t-sec h3 .no{flex:0 0 40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:800}
+.t-sec p{font-size:clamp(15px,2.2vw,19px);line-height:2.05;color:var(--ink);margin-top:8px}
+.t-sec .hl{color:var(--gold-d);font-weight:800}
+.t-fig{margin:0;position:relative}
+.t-fig img{width:100%;height:auto;display:block;border-radius:140px 140px 14px 14px;
+  border:4px solid var(--gold);background:var(--beige2);
+  box-shadow:0 12px 28px rgba(74,85,46,.18)}
+.t-fig figcaption{margin-top:9px;text-align:center;font-size:13.5px;color:var(--olive);
+  line-height:1.7}
+.t-fig figcaption b{color:var(--gold-d)}
+@media(max-width:760px){
+  .t-sec{grid-template-columns:1fr}
+  .t-sec.flip .t-txt{order:0}
+  .t-fig img{border-radius:110px 110px 12px 12px}
+}
+/* حوار هرقل وأبي سفيان */
+.qa{background:var(--beige2);border:1.5px solid var(--gold-l);border-radius:18px;
+  padding:clamp(14px,2.6vw,24px);margin-top:14px}
+.qa .turn{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
+.qa .turn + .turn{border-top:1.5px dashed var(--gold-l)}
+.qa .who{flex:0 0 auto;font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px;white-space:nowrap}
+.qa .q .who{background:var(--olive-d);color:#fff}
+.qa .a .who{background:var(--gold);color:#fff}
+.qa .say{font-size:clamp(15px,2.2vw,18.5px);line-height:2;color:var(--ink)}
+/* خلاصة هرقل */
+.verdict{background:var(--olive-d);color:#F7F2E7;border-radius:20px;
+  padding:clamp(18px,3.4vw,34px);margin-top:20px;position:relative;
+  box-shadow:0 12px 30px rgba(74,85,46,.22)}
+.verdict::before{content:'❝';position:absolute;top:-16px;right:22px;font-size:56px;color:var(--gold)}
+.verdict h3{color:var(--gold-l);font-size:clamp(18px,2.7vw,25px);margin-bottom:12px}
+.verdict p{font-size:clamp(15px,2.2vw,19px);line-height:2.15;margin-top:10px}
+.verdict .final{background:rgba(198,161,91,.22);border-right:5px solid var(--gold);
+  border-radius:12px;padding:14px 18px;margin-top:16px;font-weight:700;color:#FFFCF5}
+.credits{background:var(--cream);border:1.5px dashed var(--gold);border-radius:16px;
+  padding:16px 20px;margin-top:22px;font-size:13.5px;color:var(--olive);line-height:2}
+.credits b{color:var(--gold-d)}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span class="ring r1"></span><span class="ring r2"></span>
+  <span class="st d1"></span><span class="st d2"></span><span class="st d3"></span>
+</div>
+
+<main class="app">
+
+  <!-- 1) الغلاف -->
+  <section class="view cover" id="v-cover">
+    <div class="panel">
+      <div class="basmala" id="coverBasmala"></div>
+      <h1>افتحي الرقم… وأسمعينا!</h1>
+      <div class="divider"><span class="line"></span><span class="st" style="position:static;width:26px;height:26px"></span><span class="line"></span></div>
+      <h2>رحلة تسميع سورة الروم</h2>
+      <p class="meta">12 طالبة · لوحة أرقام تفاعلية · نص عثماني مُشكَّل</p>
+    </div>
+    <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn big" data-go="board">ابدئي اللعب</button>
+      <button class="btn big ghost" data-go="tafsir">📖 شرح السورة</button>
+    </div>
+    <p class="hint">اضغطي «ابدئي اللعب» للانتقال إلى لوحة الأرقام</p>
+  </section>
+
+  <!-- 2) التعليمات -->
+  <section class="view" id="v-instructions">
+    <div class="view-head"><h2>تعليمات اللعبة</h2><div class="head-pills"><span class="pill gold">كيف نلعب؟</span></div></div>
+    <div class="step"><span class="n">1</span><span>أمامكن 12 رقمًا مخفيًا في لوحة الأرقام.</span></div>
+    <div class="step"><span class="n">2</span><span>تختار كل طالبة رقمًا بالتناوب.</span></div>
+    <div class="step"><span class="n">3</span><span>يظهر لها مقطع من سورة الروم.</span></div>
+    <div class="step"><span class="n">4</span><span>تسمّع المقطع من حفظها دون النظر إلى المصحف.</span></div>
+    <div class="row mt">
+      <div class="note">الهدف: أن تسمع كل طالبة صوتها، وأن تبقى آيات السورة في القلوب.</div>
+      <button class="btn" data-go="board">إلى لوحة الأرقام</button>
+    </div>
+  </section>
+
+  <!-- 3) لوحة الأرقام -->
+  <section class="view" id="v-board">
+    <div class="view-head">
+      <h2>لوحة الأرقام</h2>
+      <div class="head-pills">
+        <span class="pill gold" id="jProg">المقطع 1 من 12</span>
+        <button class="pill link" id="reshuffleBtn">🔀 خلط جديد</button>
+        <button class="pill link" id="restartBtn" hidden>🔄 رحلة جديدة</button>
+        <button class="pill link" data-go="instructions">التعليمات</button>
+      </div>
+    </div>
+    <div class="grid" id="boardGrid"></div>
+    <p class="hint" id="boardHint">افتحي أي قلب — يظهر المقطع التالي بترتيب السورة</p>
+  </section>
+
+  <!-- 4) شريحة التسميع -->
+  <section class="view" id="v-tasmee">
+    <div class="view-head">
+      <h2 id="tTitle">بطاقة رقم 1</h2>
+      <div class="head-pills"><span class="pill gold">تحدي الحفظ</span></div>
+    </div>
+    <div class="range-panel">
+      <div class="r-label">نطاق التسميع</div>
+      <div class="range"><span class="pre">آيات</span><span class="num" id="tRange">1 – 8</span></div>
+      <div class="divider"><span class="line"></span><span class="st" style="position:relative;opacity:1;width:26px;height:26px"></span><span class="line"></span></div>
+      <div class="r-hint">سمّعي المقطع من حفظك… دون النظر إلى المصحف ✦</div>
+    </div>
+    <div class="t-bottom"><button class="btn" data-go="board">العودة إلى لوحة الأرقام</button></div>
+  </section>
+
+  <!-- 5) تحدي الإكمال -->
+  <section class="view" id="v-completion">
+    <div class="view-head"><h2>تحدي الإكمال</h2><div class="head-pills"><span class="pill gold">أكملي الآية شفهيًا</span></div></div>
+    <div class="done-grid" id="doneGrid"></div>
+    <div class="row mt">
+      <div class="note">كل إكمال صحيح = نقطة تشجيع ✦</div>
+      <button class="btn" data-go="board">إلى لوحة الأرقام</button>
+    </div>
+  </section>
+
+  <!-- 6) نجمة الإتقان -->
+  <section class="view" id="v-score">
+    <div class="view-head"><h2>نجمة الإتقان</h2><div class="head-pills"><span class="pill gold">سجّلي نقاط التشجيع</span></div></div>
+    <div class="table-wrap">
+      <table class="score">
+        <thead><tr><th style="width:7%">م</th><th style="width:34%">اسم الطالبة</th><th style="width:17%">رقم البطاقة</th><th style="width:42%">النجوم ✦</th></tr></thead>
+        <tbody id="scoreBody"></tbody>
+      </table>
+    </div>
+    <div class="row mt">
+      <div class="note">اضغطي على النجمة لمنح النقاط — تُحفظ تلقائيًا في هذا الجهاز.</div>
+      <button class="btn ghost" id="resetScore">تصفير النقاط</button>
+    </div>
+  </section>
+
+  <!-- 7) الختام -->
+  <section class="view" id="v-closing">
+    <div class="view-head"><h2>رسائل من سورة الروم</h2><div class="head-pills"><span class="pill gold">خلاصة الرحلة</span></div></div>
+    <div class="panel"><p class="quote">ليس الهدف أن ننتهي من السورة، بل أن تبقى آياتها في قلوبنا</p></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="center mt"><button class="btn" data-go="board">العودة إلى لوحة الأرقام</button></div>
+  </section>
+
+  <!-- 8) شرح السورة -->
+  <section class="view" id="v-tafsir">
+    <div class="view-head">
+      <h2>شرح السورة</h2>
+      <div class="head-pills">
+        <span class="pill gold">الروم في سورة الروم</span>
+        <button class="pill link" data-go="board">لوحة الأرقام</button>
+      </div>
+    </div>
+
+    <div class="t-cover">
+      <h1>الروم في سورة الروم… من الهزيمة إلى النصر، ومن النصر إلى المواجهة مع المسلمين</h1>
+      <div class="sub">رحلة تاريخية في خلفية نزول السورة ✦ صور من تاريخ ذلك الزمان</div>
+    </div>
+
+    <div class="t-sec">
+      <div class="t-txt">
+        <h3><span class="no">١</span> من الروم والفرس؟</h3>
+        <p><span class="hl">الروم هم الإمبراطورية البيزنطية</span>، وكانت من أقوى دول العالم في ذلك الوقت. كانوا في حرب طويلة ومريرة مع <span class="hl">الفرس</span> (الإمبراطورية الساسانية).</p>
+        <p>ظلّ الطرفان يتنازعان على الشرق الأوسط لعقود، حتى انقلب موازين الصراع سنة <span class="hl">614–615 ميلادي</span>.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/map.jpg" alt="خريطة الإمبراطورية البيزنطية والساسانية سنة600م" loading="lazy">
+        <figcaption><b>الإمبراطورية البيزنطية (الروم) والساسانية (الفرس)</b><br>خريطة للعالم سنة600م — ويكيميديا كومونز</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec flip">
+      <div class="t-txt">
+        <h3><span class="no">٢</span> هزيمةٌ ثقيلة وسقوط القدس</h3>
+        <p>في حوالي سنة <span class="hl">614–615 ميلادي</span>، هُزم الروم هزيمة ثقيلة أمام الفرس، وسقطت مناطق مهمة في أيديهم، <span class="hl">حتى القدس نفسها</span>.</p>
+        <p>كان يبدو للناس أن دولة الروم على وشك الانهيار.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/jerusalem.jpg" alt="القدس القديمة في صورة تاريخية" loading="lazy">
+        <figcaption><b>القدس القديمة</b> — المدينة التي سقطت في يد الفرس<br>صورة تاريخية لفيليكس بونفيل، القرن19 — ملكية عامة</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec">
+      <div class="t-txt">
+        <h3><span class="no">٣</span> فرحٌ في مكة وشمامةٌ بالمسلمين</h3>
+        <p>لما وصل خبر هذه الهزيمة إلى مكة، <span class="hl">فرح كفار قريش فرحًا شديدًا</span>، لأن الفرس كانوا مجوسًا مثلهم في الشرك، بينما الروم أهل كتاب.</p>
+        <p>فشمِتوا بالمسلمين وقالوا: «غلب إخواننا إخوانكم، <span class="hl">وسنغلبكم كما غُلبوا</span>».</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/kaaba.jpg" alt="الكعبة المكرمة والمسجد الحرام في صورة قديمة" loading="lazy">
+        <figcaption><b>مكة والكعبة المكرمة</b> — حيث فرح كفار قريش بالهزيمة<br>صورة قديمة لعام1894 — ويكيميديا كومونز</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec flip">
+      <div class="t-txt">
+        <h3><span class="no">٤</span> البشارة تنزل في هذا الجو</h3>
+        <p>في هذا الجو نزلت <span class="hl">أوائل سورة الروم</span>، وفيها بشارة عظيمة من الله:</p>
+        <p>أن الروم هُزموا الآن، لكنهم <span class="hl">سيغلبون الفرس خلال بضع سنين</span>، ويومها سيفرح المؤمنون بنصر الله.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/quran.jpg" alt="مصحف كوفي قديم بخط كوفي" loading="lazy">
+        <figcaption><b>مصحف بخط كوفي قديم</b> — نزلت أوائل السورة بمكة<br>صورة: فياتشيسلاف كيريلين — ويكيميديا كومونز</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec">
+      <div class="t-txt">
+        <h3><span class="no">٥</span> تحقَّق الوعد… معركة نينوى</h3>
+        <p>وتحقق الوعد الإلهي سنة <span class="hl">627 ميلادي في معركة نينوى</span>، حيث انتصر <span class="hl">هرقل إمبراطور الروم</span> انتصارًا كبيرًا على الفرس.</p>
+        <p>فرحم المؤمنون بنصر الله كما بشرتهم السورة، وثبت أن وعد الله حق.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/nineveh.jpg" alt="رسم تاريخي لمعركة نينوى627" loading="lazy">
+        <figcaption><b>معركة نينوى627م</b> — انتصار الروم على الفرس<br>رسم تاريخي لمحمد عادل رايس — ويكيميديا كومونز</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec flip">
+      <div class="t-txt">
+        <h3><span class="no">٦</span> غزوة مؤتة… أول القتال</h3>
+        <p>بعد هذا النصر بوقت قصير، بدأت أولى المواجهات بين المسلمين والروم: في سنة <span class="hl">8 هـ</span> كانت <span class="hl">غزوة مؤتة</span>، أول قتال مباشر.</p>
+        <p>أرسل النبي ﷺ جيشًا بقيادة زيد بن حارثة، ثم جعفر بن أبي طالب، ثم عبد الله بن رواحة، <span class="hl">واستشهد الثلاثة</span>، وتولى خالد بن الوليد القيادة وانسحب بالجيش بحكمة.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/mutah.jpg" alt="موضع غزوة مؤتة في الأردن" loading="lazy">
+        <figcaption><b>موضع غزوة مؤتة</b> في الأردن اليوم<br>صورة: بشار طبّاح — ويكيميديا كومونز</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec">
+      <div class="t-txt">
+        <h3><span class="no">٧</span> غزوة تبوك… والرعب من الله</h3>
+        <p>ثم في سنة <span class="hl">9 هـ</span> كانت <span class="hl">غزوة تبوك</span>. خرج النبي ﷺ بنفسه على رأس جيش كبير بعدما بلغه أن الروم يجمعون جيشًا لمهاجمة المسلمين.</p>
+        <p>لكن الروم لم يخرجوا للقتال. <span class="hl">لماذا؟</span><br>لأن الله ألقى <span class="hl">الرعب في قلوبهم</span>، كما أخبر النبي ﷺ أنه نُصر بالرعب مسيرة شهر.</p>
+        <p>فلما سمعوا بخبر الجيش الإسلامي الكبير القادم، تفرقوا وانسحبوا، ولم يواجهوا المسلمين.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/tabuk.jpg" alt="قلعة تبوك التاريخية" loading="lazy">
+        <figcaption><b>قلعة تبوك</b> في شمال غرب الجزيرة العربية<br>صورة: amanderson2 — ويكيميديا كومونز</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec flip">
+      <div class="t-txt">
+        <h3><span class="no">٨</span> هرقل يستدعي أبا سفيان</h3>
+        <p>بعد صلح الحديبية، أرسل النبي ﷺ <span class="hl">رسالة إلى هرقل</span> يدعوه إلى الإسلام.</p>
+        <p>استدعى هرقل أبا سفيان وكان معه رجال من قريش، وسألهم أمام عظماء الروم، وقال للمترجم: «إني سائل هذا عن هذا الرجل، <span class="hl">فإن كذبني فكذبوه</span>».</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/heraclius.jpg" alt="عملة تحمل صورة الإمبراطور هرقل" loading="lazy">
+        <figcaption><b>عملة الإمبراطور هرقل</b> (610–641م)<br>عملة بيزنطية فضية — ملكية عامة</figcaption>
+      </figure>
+    </div>
+
+    <div class="t-sec">
+      <div class="t-txt">
+        <h3><span class="no">٩</span> الأسئلة والأجوبة</h3>
+        <p>ثم بدأ هرقل يسأله سؤالًا بعد سؤال، وأبو سفيان يجيب دون تكلف:</p>
+        <div class="qa">
+          <div class="turn q"><span class="who">هرقل</span><span class="say">كيف نسبه فيكم؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">هو فينا ذو نسب.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">هل قال هذا القول أحد منكم قبله؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">هل كان من آبائه من ملك؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">فأشراف الناس يتبعونه أم ضعفاؤهم؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">بل ضعفاؤهم.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">هل يزيدون أم ينقصون؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">بل يزيدون.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">هل يرتد أحد منهم سخطة لدينه بعد أن يدخل فيه؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">فهل كنتم تتهمونه بالكذب قبل أن يقول ما قال؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">فهل يغدر؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا، ونحن منه في مدة لا ندري ما هو فاعل فيها. <small>(قال أبو سفيان: ولم يمكني كلمة أدخل فيها شيئًا غير هذه الكلمة)</small></span></div>
+          <div class="turn q"><span class="who">هرقل</span><span class="say">بماذا يأمركم؟</span></div>
+          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">يقول: اعبدوا الله وحده ولا تشركوا به شيئًا، واتركوا ما يقول آباؤكم، ويأمرنا بالصلاة والصدق والعفاف والصلة.</span></div>
+        </div>
+      </div>
+      <figure class="t-fig">
+        <img src="img/hagia.jpg" alt="آيا صوفيا في إسطنبول" loading="lazy">
+        <figcaption><b>آيا صوفيا في القسطنطينية</b> — مقرّ عظماء الروم الذين استشارهم هرقل<br>صورة: متحف ريجكس — CC0</figcaption>
+      </figure>
+    </div>
+
+    <div class="verdict">
+      <h3>فتَح هرقل ثمَّته:</h3>
+      <p>سألتُك عن نسبه فزعمت أنه فيكم ذو نسب، وكذلك الرسل تُبعث في نسب قومها. وسألتك هل قال أحد منكم هذا القول قبله فزعمت أن لا، فقلتُ: لو كان أحد قال هذا القول قبله لقلتُ رجل يتأسى بقول قيل قبله. وسألتك هل كان من آبائه من ملك فزعمت أن لا، قلتُ: فلو كان من آبائه من ملك قلتُ رجل يطلب ملك أبيه.</p>
+      <p>وسألتك هل كنتم تتهمونه بالكذب قبل أن يقول ما قال فزعمت أن لا، فقد أعرف أنه لم يكن ليذر الكذب على الناس ويكذب على الله. وسألتك أشراف الناس اتبعوه أم ضعفاؤهم فزعمت أن ضعفاءهم اتبعوه، وهم أتباع الرسل. وسألتك هل يزيدون أم ينقصون فزعمت أنهم يزيدون، وكذلك أمر الإيمان حتى يتم.</p>
+      <p>وسألتك هل يرتد أحد سخطة لدينه بعد أن يدخل فيه فزعمت أن لا، وكذلك الإيمان حين تخالط بشاشته القلوب. وسألتك هل يغدر فزعمت أن لا، وكذلك الرسل لا تغدر. وسألتك بماذا يأمركم فزعمت أنه يأمركم أن تعبدوا الله ولا تشركوا به شيئًا، وينهاكم عن عبادة الأوثان، ويأمركم بالصلاة والصدق والعفاف…</p>
+      <div class="final">فإن كان ما تقول حقًا فسيملك موضع قدمي هاتين، وقد كنت أعلم أنه خارج، لم أكن أظن أنه منكم، فلو أني أعلم أني أخلص إليه لتجشمت لقاءه، ولو كنت عنده لغسلت عن قدمه.</div>
+    </div>
+
+    <div class="t-sec">
+      <div class="t-txt">
+        <h3><span class="no">١٠</span> قراءةُ الكتاب… ثمَّ تراجعٌ وموتٌ على النصرانية</h3>
+        <p>ثم دعا بكتاب رسول الله ﷺ فقرأه، وفيه دعوته إلى الإسلام.</p>
+        <p>وبعد ذلك جمع هرقل عظماء الروم وعرض عليهم الدخول في الإسلام، فلما رأى <span class="hl">نفورهم الشديد وخاف على ملكه</span>، تراجع وقال إنه كان يختبر ثباتهم فقط، <span class="hl">ولم يُسلم، ومات على نصرانيته</span>.</p>
+      </div>
+      <figure class="t-fig">
+        <img src="img/sepulchre.jpg" alt="كنيسة القيامة في القدس" loading="lazy">
+        <figcaption><b>كنيسة القيامة في القدس</b> — هرقل مات على نصرانيته عام641م<br>لوحة للويس ماير1810 — ملكية عامة</figcaption>
+      </figure>
+    </div>
+
+    <div class="credits">
+      <b>مصادر الصور:</b> جميع الصور من ويكيميديا كومونز برخص مفتوحة —
+      خريطة600م (Getoryk، CC BY-SA3.0) · القدس (فيليكس بونفيل، ملكية عامة) ·
+      الكعبة1894 (CC BY-SA4.0) · مصحف كوفي (في. كيريلين، CC BY-SA4.0) ·
+      معركة نينوى (محمد عادل رايس، CC BY-SA3.0) · مؤتة (بشار طبّاح، CC BY-SA4.0) ·
+      قلعة تبوك (amanderson2، CC BY2.0) · عملة هرقل (ملكية عامة) · آيا صوفيا (متحف ريجكس، CC0) ·
+      كنيسة القيامة (لويس ماير1810، ملكية عامة).
+    </div>
+
+    <div class="center mt"><button class="btn" data-go="board">إلى لوحة الأرقام</button></div>
+
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button data-go="cover">الغلاف</button>
+  <button data-go="tafsir">📖 شرح السورة</button>
+  <button data-go="board">لوحة الأرقام</button>
+  <button data-go="completion">تحدي الإكمال</button>
+  <button data-go="score">نجمة الإتقان</button>
+  <button data-go="closing">الختام</button>
+  <button class="snd" id="sndBtn" title="تشغيل/إيقاف الصوت">🔊</button>
+</nav>
+
+<noscript><p style="text-align:center;padding:20px">فعّلي JavaScript لتشغيل اللعبة التفاعلية.</p></noscript>
+
+<script>
+const AYAH = {"1": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ", "2": "غُلِبَتِ ٱلرُّومُ", "3": "فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ", "4": "فِى بِضْعِ سِنِينَ ۗ لِلَّهِ ٱلْأَمْرُ مِن قَبْلُ وَمِنۢ بَعْدُ ۚ وَيَوْمَئِذٍۢ يَفْرَحُ ٱلْمُؤْمِنُونَ", "5": "بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ", "6": "وَعْدَ ٱللَّهِ ۖ لَا يُخْلِفُ ٱللَّهُ وَعْدَهُۥ وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ", "7": "يَعْلَمُونَ ظَٰهِرًۭا مِّنَ ٱلْحَيَوٰةِ ٱلدُّنْيَا وَهُمْ عَنِ ٱلْءَاخِرَةِ هُمْ غَٰفِلُونَ", "8": "أَوَلَمْ يَتَفَكَّرُوا۟ فِىٓ أَنفُسِهِم ۗ مَّا خَلَقَ ٱللَّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَآ إِلَّا بِٱلْحَقِّ وَأَجَلٍۢ مُّسَمًّۭى ۗ وَإِنَّ كَثِيرًۭا مِّنَ ٱلنَّاسِ بِلِقَآئِ رَبِّهِمْ لَكَٰفِرُونَ", "9": "أَوَلَمْ يَسِيرُوا۟ فِى ٱلْأَرْضِ فَيَنظُرُوا۟ كَيْفَ كَانَ عَٰقِبَةُ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَانُوٓا۟ أَشَدَّ مِنْهُمْ قُوَّةًۭ وَأَثَارُوا۟ ٱلْأَرْضَ وَعَمَرُوهَآ أَكْثَرَ مِمَّا عَمَرُوهَا وَجَآءَتْهُمْ رُسُلُهُم بِٱلْبَيِّنَٰتِ ۖ فَمَا كَانَ ٱللَّهُ لِيَظْلِمَهُمْ وَلَٰكِن كَانُوٓا۟ أَنفُسَهُمْ يَظْلِمُونَ", "10": "ثُمَّ كَانَ عَٰقِبَةَ ٱلَّذِينَ أَسَٰٓـُٔوا۟ ٱلسُّوٓأَىٰٓ أَن كَذَّبُوا۟ بِـَٔايَٰتِ ٱللَّهِ وَكَانُوا۟ بِهَا يَسْتَهْزِءُونَ", "11": "ٱللَّهُ يَبْدَؤُا۟ ٱلْخَلْقَ ثُمَّ يُعِيدُهُۥ ثُمَّ إِلَيْهِ تُرْجَعُونَ", "12": "وَيَوْمَ تَقُومُ ٱلسَّاعَةُ يُبْلِسُ ٱلْمُجْرِمُونَ", "13": "وَلَمْ يَكُن لَّهُم مِّن شُرَكَآئِهِمْ شُفَعَٰٓؤُا۟ وَكَانُوا۟ بِشُرَكَآئِهِمْ كَٰفِرِينَ", "14": "وَيَوْمَ تَقُومُ ٱلسَّاعَةُ يَوْمَئِذٍۢ يَتَفَرَّقُونَ", "15": "فَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَهُمْ فِى رَوْضَةٍۢ يُحْبَرُونَ", "16": "وَأَمَّا ٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَا وَلِقَآئِ ٱلْءَاخِرَةِ فَأُو۟لَٰٓئِكَ فِى ٱلْعَذَابِ مُحْضَرُونَ", "17": "فَسُبْحَٰنَ ٱللَّهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ", "18": "وَلَهُ ٱلْحَمْدُ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَعَشِيًّۭا وَحِينَ تُظْهِرُونَ", "19": "يُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَيُخْرِجُ ٱلْمَيِّتَ مِنَ ٱلْحَىِّ وَيُحْىِ ٱلْأَرْضَ بَعْدَ مَوْتِهَا ۚ وَكَذَٰلِكَ تُخْرَجُونَ", "20": "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَكُم مِّن تُرَابٍۢ ثُمَّ إِذَآ أَنتُم بَشَرٌۭ تَنتَشِرُونَ", "21": "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًۭا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ", "22": "وَمِنْ ءَايَٰتِهِۦ خَلْقُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفُ أَلْسِنَتِكُمْ وَأَلْوَٰنِكُمْ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّلْعَٰلِمِينَ", "23": "وَمِنْ ءَايَٰتِهِۦ مَنَامُكُم بِٱلَّيْلِ وَٱلنَّهَارِ وَٱبْتِغَآؤُكُم مِّن فَضْلِهِۦٓ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَسْمَعُونَ", "24": "وَمِنْ ءَايَٰتِهِۦ يُرِيكُمُ ٱلْبَرْقَ خَوْفًۭا وَطَمَعًۭا وَيُنَزِّلُ مِنَ ٱلسَّمَآءِ مَآءًۭ فَيُحْىِۦ بِهِ ٱلْأَرْضَ بَعْدَ مَوْتِهَآ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَعْقِلُونَ", "25": "وَمِنْ ءَايَٰتِهِۦٓ أَن تَقُومَ ٱلسَّمَآءُ وَٱلْأَرْضُ بِأَمْرِهِۦ ۚ ثُمَّ إِذَا دَعَاكُمْ دَعْوَةًۭ مِّنَ ٱلْأَرْضِ إِذَآ أَنتُمْ تَخْرُجُونَ", "26": "وَلَهُۥ مَن فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۖ كُلٌّۭ لَّهُۥ قَٰنِتُونَ", "27": "وَهُوَ ٱلَّذِى يَبْدَؤُا۟ ٱلْخَلْقَ ثُمَّ يُعِيدُهُۥ وَهُوَ أَهْوَنُ عَلَيْهِ ۚ وَلَهُ ٱلْمَثَلُ ٱلْأَعْلَىٰ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ", "28": "ضَرَبَ لَكُم مَّثَلًۭا مِّنْ أَنفُسِكُمْ ۖ هَل لَّكُم مِّن مَّا مَلَكَتْ أَيْمَٰنُكُم مِّن شُرَكَآءَ فِى مَا رَزَقْنَٰكُمْ فَأَنتُمْ فِيهِ سَوَآءٌۭ تَخَافُونَهُمْ كَخِيفَتِكُمْ أَنفُسَكُمْ ۚ كَذَٰلِكَ نُفَصِّلُ ٱلْءَايَٰتِ لِقَوْمٍۢ يَعْقِلُونَ", "29": "بَلِ ٱتَّبَعَ ٱلَّذِينَ ظَلَمُوٓا۟ أَهْوَآءَهُم بِغَيْرِ عِلْمٍۢ ۖ فَمَن يَهْدِى مَنْ أَضَلَّ ٱللَّهُ ۖ وَمَا لَهُم مِّن نَّٰصِرِينَ", "30": "فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًۭا ۚ فِطْرَتَ ٱللَّهِ ٱلَّتِى فَطَرَ ٱلنَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ ٱللَّهِ ۚ ذَٰلِكَ ٱلدِّينُ ٱلْقَيِّمُ وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ", "31": "۞ مُنِيبِينَ إِلَيْهِ وَٱتَّقُوهُ وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَلَا تَكُونُوا۟ مِنَ ٱلْمُشْرِكِينَ", "32": "مِنَ ٱلَّذِينَ فَرَّقُوا۟ دِينَهُمْ وَكَانُوا۟ شِيَعًۭا ۖ كُلُّ حِزْبٍۭ بِمَا لَدَيْهِمْ فَرِحُونَ", "33": "وَإِذَا مَسَّ ٱلنَّاسَ ضُرٌّۭ دَعَوْا۟ رَبَّهُم مُّنِيبِينَ إِلَيْهِ ثُمَّ إِذَآ أَذَاقَهُم مِّنْهُ رَحْمَةً إِذَا فَرِيقٌۭ مِّنْهُم بِرَبِّهِمْ يُشْرِكُونَ", "34": "لِيَكْفُرُوا۟ بِمَآ ءَاتَيْنَٰهُمْ ۚ فَتَمَتَّعُوا۟ فَسَوْفَ تَعْلَمُونَ", "35": "أَمْ أَنزَلْنَا عَلَيْهِمْ سُلْطَٰنًۭا فَهُوَ يَتَكَلَّمُ بِمَا كَانُوا۟ بِهِۦ يُشْرِكُونَ", "36": "وَإِذَآ أَذَقْنَا ٱلنَّاسَ رَحْمَةًۭ فَرِحُوا۟ بِهَا ۖ وَإِن تُصِبْهُمْ سَيِّئَةٌۢ بِمَا قَدَّمَتْ أَيْدِيهِمْ إِذَا هُمْ يَقْنَطُونَ", "37": "أَوَلَمْ يَرَوْا۟ أَنَّ ٱللَّهَ يَبْسُطُ ٱلرِّزْقَ لِمَن يَشَآءُ وَيَقْدِرُ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ", "38": "فَـَٔاتِ ذَا ٱلْقُرْبَىٰ حَقَّهُۥ وَٱلْمِسْكِينَ وَٱبْنَ ٱلسَّبِيلِ ۚ ذَٰلِكَ خَيْرٌۭ لِّلَّذِينَ يُرِيدُونَ وَجْهَ ٱللَّهِ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ", "39": "وَمَآ ءَاتَيْتُم مِّن رِّبًۭا لِّيَرْبُوَا۟ فِىٓ أَمْوَٰلِ ٱلنَّاسِ فَلَا يَرْبُوا۟ عِندَ ٱللَّهِ ۖ وَمَآ ءَاتَيْتُم مِّن زَكَوٰةٍۢ تُرِيدُونَ وَجْهَ ٱللَّهِ فَأُو۟لَٰٓئِكَ هُمُ ٱلْمُضْعِفُونَ", "40": "ٱللَّهُ ٱلَّذِى خَلَقَكُمْ ثُمَّ رَزَقَكُمْ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ۖ هَلْ مِن شُرَكَآئِكُم مَّن يَفْعَلُ مِن ذَٰلِكُم مِّن شَىْءٍۢ ۚ سُبْحَٰنَهُۥ وَتَعَٰلَىٰ عَمَّا يُشْرِكُونَ", "41": "ظَهَرَ ٱلْفَسَادُ فِى ٱلْبَرِّ وَٱلْبَحْرِ بِمَا كَسَبَتْ أَيْدِى ٱلنَّاسِ لِيُذِيقَهُم بَعْضَ ٱلَّذِى عَمِلُوا۟ لَعَلَّهُمْ يَرْجِعُونَ", "42": "قُلْ سِيرُوا۟ فِى ٱلْأَرْضِ فَٱنظُرُوا۟ كَيْفَ كَانَ عَٰقِبَةُ ٱلَّذِينَ مِن قَبْلُ ۚ كَانَ أَكْثَرُهُم مُّشْرِكِينَ", "43": "فَأَقِمْ وَجْهَكَ لِلدِّينِ ٱلْقَيِّمِ مِن قَبْلِ أَن يَأْتِىَ يَوْمٌۭ لَّا مَرَدَّ لَهُۥ مِنَ ٱللَّهِ ۖ يَوْمَئِذٍۢ يَصَّدَّعُونَ", "44": "مَن كَفَرَ فَعَلَيْهِ كُفْرُهُۥ ۖ وَمَنْ عَمِلَ صَٰلِحًۭا فَلِأَنفُسِهِمْ يَمْهَدُونَ", "45": "لِيَجْزِىَ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ مِن فَضْلِهِۦٓ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْكَٰفِرِينَ", "46": "وَمِنْ ءَايَٰتِهِۦٓ أَن يُرْسِلَ ٱلرِّيَاحَ مُبَشِّرَٰتٍۢ وَلِيُذِيقَكُم مِّن رَّحْمَتِهِۦ وَلِتَجْرِىَ ٱلْفُلْكُ بِأَمْرِهِۦ وَلِتَبْتَغُوا۟ مِن فَضْلِهِۦ وَلَعَلَّكُمْ تَشْكُرُونَ", "47": "وَلَقَدْ أَرْسَلْنَا مِن قَبْلِكَ رُسُلًا إِلَىٰ قَوْمِهِمْ فَجَآءُوهُم بِٱلْبَيِّنَٰتِ فَٱنتَقَمْنَا مِنَ ٱلَّذِينَ أَجْرَمُوا۟ ۖ وَكَانَ حَقًّا عَلَيْنَا نَصْرُ ٱلْمُؤْمِنِينَ", "48": "ٱللَّهُ ٱلَّذِى يُرْسِلُ ٱلرِّيَٰحَ فَتُثِيرُ سَحَابًۭا فَيَبْسُطُهُۥ فِى ٱلسَّمَآءِ كَيْفَ يَشَآءُ وَيَجْعَلُهُۥ كِسَفًۭا فَتَرَى ٱلْوَدْقَ يَخْرُجُ مِنْ خِلَٰلِهِۦ ۖ فَإِذَآ أَصَابَ بِهِۦ مَن يَشَآءُ مِنْ عِبَادِهِۦٓ إِذَا هُمْ يَسْتَبْشِرُونَ", "49": "وَإِن كَانُوا۟ مِن قَبْلِ أَن يُنَزَّلَ عَلَيْهِم مِّن قَبْلِهِۦ لَمُبْلِسِينَ", "50": "فَٱنظُرْ إِلَىٰٓ ءَاثَٰرِ رَحْمَتِ ٱللَّهِ كَيْفَ يُحْىِ ٱلْأَرْضَ بَعْدَ مَوْتِهَآ ۚ إِنَّ ذَٰلِكَ لَمُحْىِ ٱلْمَوْتَىٰ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ", "51": "وَلَئِنْ أَرْسَلْنَا رِيحًۭا فَرَأَوْهُ مُصْفَرًّۭا لَّظَلُّوا۟ مِنۢ بَعْدِهِۦ يَكْفُرُونَ", "52": "فَإِنَّكَ لَا تُسْمِعُ ٱلْمَوْتَىٰ وَلَا تُسْمِعُ ٱلصُّمَّ ٱلدُّعَآءَ إِذَا وَلَّوْا۟ مُدْبِرِينَ", "53": "وَمَآ أَنتَ بِهَٰدِ ٱلْعُمْىِ عَن ضَلَٰلَتِهِمْ ۖ إِن تُسْمِعُ إِلَّا مَن يُؤْمِنُ بِـَٔايَٰتِنَا فَهُم مُّسْلِمُونَ", "54": "۞ ٱللَّهُ ٱلَّذِى خَلَقَكُم مِّن ضَعْفٍۢ ثُمَّ جَعَلَ مِنۢ بَعْدِ ضَعْفٍۢ قُوَّةًۭ ثُمَّ جَعَلَ مِنۢ بَعْدِ قُوَّةٍۢ ضَعْفًۭا وَشَيْبَةًۭ ۚ يَخْلُقُ مَا يَشَآءُ ۖ وَهُوَ ٱلْعَلِيمُ ٱلْقَدِيرُ", "55": "وَيَوْمَ تَقُومُ ٱلسَّاعَةُ يُقْسِمُ ٱلْمُجْرِمُونَ مَا لَبِثُوا۟ غَيْرَ سَاعَةٍۢ ۚ كَذَٰلِكَ كَانُوا۟ يُؤْفَكُونَ", "56": "وَقَالَ ٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ وَٱلْإِيمَٰنَ لَقَدْ لَبِثْتُمْ فِى كِتَٰبِ ٱللَّهِ إِلَىٰ يَوْمِ ٱلْبَعْثِ ۖ فَهَٰذَا يَوْمُ ٱلْبَعْثِ وَلَٰكِنَّكُمْ كُنتُمْ لَا تَعْلَمُونَ", "57": "فَيَوْمَئِذٍۢ لَّا يَنفَعُ ٱلَّذِينَ ظَلَمُوا۟ مَعْذِرَتُهُمْ وَلَا هُمْ يُسْتَعْتَبُونَ", "58": "وَلَقَدْ ضَرَبْنَا لِلنَّاسِ فِى هَٰذَا ٱلْقُرْءَانِ مِن كُلِّ مَثَلٍۢ ۚ وَلَئِن جِئْتَهُم بِـَٔايَةٍۢ لَّيَقُولَنَّ ٱلَّذِينَ كَفَرُوٓا۟ إِنْ أَنتُمْ إِلَّا مُبْطِلُونَ", "59": "كَذَٰلِكَ يَطْبَعُ ٱللَّهُ عَلَىٰ قُلُوبِ ٱلَّذِينَ لَا يَعْلَمُونَ", "60": "فَٱصْبِرْ إِنَّ وَعْدَ ٱللَّهِ حَقٌّۭ ۖ وَلَا يَسْتَخِفَّنَّكَ ٱلَّذِينَ لَا يُوقِنُونَ"};
+const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+const CARDS = [[1, 8], [6, 13], [11, 18], [16, 23], [21, 28], [26, 33], [31, 38], [36, 43], [41, 48], [46, 53], [51, 58], [53, 60]];
+const PICKS = [6,11,17,20,41,60];
+
+const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- صوت بسيط ---------- */
+let sndOn = localStorage.getItem('arum-snd') !== '0';
+let actx = null;
+function beep(freq, dur, type, vol){
+  if(!sndOn) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.value = vol || 0.05;
+    o.connect(g); g.connect(actx.destination);
+    const t = actx.currentTime;
+    g.gain.setValueAtTime(g.gain.value, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.start(t); o.stop(t + dur + 0.02);
+  }catch(e){}
+}
+const sndBtn = document.getElementById('sndBtn');
+function paintSnd(){ sndBtn.textContent = sndOn ? '🔊' : '🔇'; }
+sndBtn.addEventListener('click', () => { sndOn = !sndOn; localStorage.setItem('arum-snd', sndOn ? '1':'0'); paintSnd(); if(sndOn) beep(880,.08); });
+paintSnd();
+
+/* ---------- بناء اللوحة — رحلة السورة: أي قلب يكشف المقطع التالي ---------- */
+function shuffle(a){
+  const x = a.slice();
+  for(let i = x.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = x[i]; x[i] = x[j]; x[j] = t;
+  }
+  return x;
+}
+let ORDER = shuffle(CARDS);
+const grid = document.getElementById('boardGrid');
+
+let turn = 0;                              // المقاطع المكتملة (التالي = turn)
+let used = Array(12).fill(false);          // القلوب المستخدمة حسب موضعها
+try{
+  const saved = JSON.parse(sessionStorage.getItem('arum-journey') || 'null');
+  if(saved && typeof saved.t === 'number'){
+    turn = Math.min(CARDS.length, Math.max(0, saved.t | 0));
+    if(Array.isArray(saved.u) && saved.u.length === 12) used = saved.u;
+  }
+}catch(e){}
+function saveJourney(){
+  try{ sessionStorage.setItem('arum-journey', JSON.stringify({t: turn, u: used})); }catch(e){}
+}
+function paintJourney(){
+  const total = CARDS.length;
+  const jp = document.getElementById('jProg');
+  const bh = document.getElementById('boardHint');
+  const rb = document.getElementById('restartBtn');
+  if(turn >= total){
+    jp.textContent = 'اكتملت الرحلة 🎉';
+    bh.textContent = '🎉 اكتملت رحلة السورة — سمعناها كاملة من الآية 1 إلى الآية 60';
+    rb.hidden = false;
+  }else{
+    jp.textContent = 'المقطع ' + (turn + 1) + ' من ' + total;
+    bh.textContent = turn === 0
+      ? 'افتحي أي قلب — يظهر المقطع التالي بترتيب السورة'
+      : 'أحسنتِ! تبقّى ' + (total - turn) + ' مقاطع — افتحي قلبًا آخر';
+    rb.hidden = true;
+  }
+}
+const HEART_COLORS = ['#E63946','#F26A1B','#C98600','#7F9700','#23A84B','#00A884',
+                      '#0099C7','#1F7BE0','#3D4FD6','#8B3BD8','#D633A8','#FF4D88'];
+const HEART_PATH = 'M50 93 C 14 66, 3 49, 3 31 C 3 14, 15 3, 30 3 C 40 3, 47 9, 50 17 ' +
+                   'C 53 9, 60 3, 70 3 C 85 3, 97 14, 97 31 C 97 49, 86 66, 50 93 Z';
+function heartSVG(color){
+  return '<svg class="heart" viewBox="0 0 100 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+         '<path d="' + HEART_PATH + '" fill="' + color + '"></path></svg>';
+}
+function renderBoard(){
+  grid.innerHTML = '';
+  ORDER.forEach((r, i) => {
+    const b = document.createElement('button');
+    b.className = 'card' + (used[i] ? ' used' : '');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'قلب رقم ' + (i+1));
+    b.innerHTML = '<span class="heart-wrap">' + heartSVG(HEART_COLORS[i % 12]) +
+                  '<span class="num">' + (i + 1) + '</span><span class="tick">✓</span></span>';
+    b.addEventListener('click', () => {
+      if(used[i] || turn >= CARDS.length) return;
+      used[i] = true; turn++;
+      saveJourney(); paintJourney();
+      b.classList.add('used');
+      go('card/' + (i+1));
+    });
+    grid.appendChild(b);
+  });
+  paintJourney();
+}
+renderBoard();
+document.getElementById('reshuffleBtn').addEventListener('click', () => {
+  ORDER = shuffle(CARDS);
+  renderBoard();
+  beep(760, .08, 'sine', .04);
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  turn = 0; used = Array(12).fill(false);
+  saveJourney(); renderBoard();
+  beep(860, .1, 'triangle', .05);
+});
+
+/* ---------- شريحة التسميع (رقم الآيات فقط — بدون نص الآية) ---------- */
+function openCard(i){
+  const r = CARDS[Math.max(0, turn - 1)];
+  document.getElementById('tTitle').textContent =
+    'المقطع ' + Math.max(1, turn) + ' من ' + CARDS.length;
+  document.getElementById('tRange').textContent = r[0] + ' – ' + r[1];
+  beep(920, .12, 'sine', .05);
+  setTimeout(() => beep(1240, .14, 'sine', .04), 90);
+}
+
+/* ---------- تحدي الإكمال ---------- */
+const PAUSE = /[۞ۣۭۖۗۚۘۙۛۜ۟ۢ]/g;
+const doneGrid = document.getElementById('doneGrid');
+PICKS.forEach(n => {
+  const begin = AYAH[String(n)].split(/\s+/).slice(0,4).join(' ').replace(PAUSE,'');
+  const d = document.createElement('div');
+  d.className = 'done';
+  d.innerHTML = '<div class="lbl">الآية ' + arNum(n) + '</div>' +
+                '<div class="begin">' + esc(begin) + '</div>' +
+                '<div class="dots">………………………………</div>';
+  doneGrid.appendChild(d);
+});
+
+/* ---------- نجمة الإتقان (نقاط تفاعلية) ---------- */
+const KEY = 'arum-score-v1';
+let state = {names:[], stars:[]};
+try{ const raw = localStorage.getItem(KEY); if(raw) state = JSON.parse(raw); }catch(e){}
+if(!state.names || state.names.length !== 12){ state = {names:Array(12).fill(''), stars:Array(12).fill(0)}; }
+function saveState(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+const scoreBody = document.getElementById('scoreBody');
+function buildScore(){
+  scoreBody.innerHTML = '';
+  for(let i = 0; i < 12; i++){
+    const tr = document.createElement('tr');
+    const tdN = document.createElement('td'); tdN.textContent = i + 1;
+    const tdName = document.createElement('td');
+    const inp = document.createElement('input');
+    inp.className = 'name'; inp.type = 'text'; inp.placeholder = 'اسم الطالبة';
+    inp.value = state.names[i] || '';
+    inp.addEventListener('input', () => { state.names[i] = inp.value; saveState(); });
+    tdName.appendChild(inp);
+    const tdCard = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'badge'; badge.textContent = i + 1;
+    tdCard.appendChild(badge);
+    const tdStars = document.createElement('td');
+    const wrap = document.createElement('div'); wrap.className = 'stars';
+    for(let s = 0; s < 5; s++){
+      const sb = document.createElement('button');
+      sb.type = 'button'; sb.textContent = '★';
+      sb.addEventListener('click', () => {
+        state.stars[i] = (state.stars[i] === s + 1) ? 0 : s + 1;
+        saveState(); buildScore();
+        if(state.stars[i] > 0){ beep(1180 + s*90, .1, 'triangle', .05); }
+      });
+      if(s < state.stars[i]) sb.className = 'on';
+      wrap.appendChild(sb);
+    }
+    tdStars.appendChild(wrap);
+    tr.append(tdN, tdName, tdCard, tdStars);
+    scoreBody.appendChild(tr);
+  }
+}
+buildScore();
+document.getElementById('resetScore').addEventListener('click', () => {
+  if(confirm('تصفير جميع النقاط والأسماء؟')){
+    state = {names:Array(12).fill(''), stars:Array(12).fill(0)};
+    saveState(); buildScore(); beep(520,.15,'sine',.05);
+  }
+});
+
+/* ---------- رسائل الختام ---------- */
+const MSGS = [['الثقة بوعده', 6], ['الأمل والبعث', 11], ['الصبر واليقين', 60]];
+document.getElementById('msgs').innerHTML = MSGS.map(m =>
+  '<div class="msg"><span class="st"></span><h3>' + m[0] + '</h3><p>' +
+  esc(AYAH[String(m[1])]) + ' <span style="color:var(--gold-d)">﴿' + arNum(m[1]) + '﴾</span></p></div>'
+).join('');
+
+document.getElementById('coverBasmala').textContent = BASMALA;
+
+/* ---------- التنقل ---------- */
+const VIEWS = ['cover','instructions','board','tasmee','completion','score','closing','tafsir'];
+function show(name){
+  VIEWS.forEach(v => document.getElementById('v-' + v).classList.toggle('active', v === name));
+  document.querySelectorAll('.nav button[data-go]').forEach(b => {
+    const t = b.dataset.go;
+    b.classList.toggle('active', t === name || (name === 'tasmee' && t === 'board'));
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function go(route){ location.hash = '#/' + route; }
+function route(){
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  const parts = h.split('/');
+  const name = parts[0] || 'cover';
+  if(name === 'card'){
+    const i = Math.min(12, Math.max(1, parseInt(parts[1] || '1', 10) || 1));
+    openCard(i); show('tasmee');
+    return;
+  }
+  if(VIEWS.indexOf(name) === -1){ show('cover'); return; }
+  show(name);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if(b){ beep(760,.06,'sine',.04); go(b.dataset.go); }
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && (location.hash || '').indexOf('#/card') === 0) go('board');
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+    const cur = (location.hash || '').indexOf('#/card') === 0
+      ? parseInt((location.hash.split('/')[2] || '1'), 10) : 0;
+    if(cur > 0){
+      const next = e.key === 'ArrowLeft' ? Math.min(12, cur + 1) : Math.max(1, cur - 1);
+      go('card/' + next);
+    }
+  }
+});
+route();
+</script>
+</body>
+</html>
