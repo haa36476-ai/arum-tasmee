@@ -146,54 +146,254 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
 .nav button.active{background:var(--gold);color:var(--olive-d)}
 .nav .snd{font-size:17px;padding:7px 11px}
 
-/* ===== صفحة شرح السورة ===== */
-.t-cover{background:var(--cream);border:2.5px solid var(--gold);border-radius:22px;
-  padding:clamp(22px,4vw,40px);text-align:center;box-shadow:0 10px 30px rgba(74,85,46,.08)}
-.t-cover h1{font-size:clamp(24px,4.4vw,42px);color:var(--olive-d);line-height:1.5}
-.t-cover .sub{color:var(--gold-d);font-weight:700;font-size:clamp(15px,2.3vw,20px);margin-top:10px}
-.t-sec{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,3vw,34px);align-items:center;
+/* ===== قصة الروم — تصميم فاخر ===== */
+.hero{position:relative;overflow:hidden;border:3px solid var(--gold);border-radius:26px;
+  background:linear-gradient(150deg,#525E33 0%,#4A552E 55%,#3E4826 100%);
+  padding:clamp(28px,5vw,56px);text-align:center;color:#F7F2E7;
+  box-shadow:0 18px 44px rgba(74,85,46,.30)}
+.hero::before{content:'';position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 18% 24%,var(--gold-l) 1.6px,transparent 2.2px),
+    radial-gradient(circle at 78% 16%,var(--gold) 1.4px,transparent 2px),
+    radial-gradient(circle at 62% 72%,var(--gold-l) 1.6px,transparent 2.2px),
+    radial-gradient(circle at 30% 84%,var(--gold) 1.4px,transparent 2px);
+  background-size:150px 150px,190px 190px,170px 170px,210px 210px}
+.hero::after{content:'';position:absolute;inset:12px;border:1.5px solid rgba(198,161,91,.45);
+  border-radius:16px;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .orn{color:var(--gold);letter-spacing:12px;font-size:17px}
+.hero h1{font-size:clamp(26px,5vw,46px);color:var(--gold-l);margin:14px 0 10px;line-height:1.55;font-weight:800}
+.hero .sub{font-size:clamp(15px,2.4vw,20px);color:#EDE5D2;line-height:1.95}
+.toc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.toc button{background:rgba(198,161,91,.15);border:1.5px solid var(--gold);color:var(--gold-l);
+  border-radius:999px;padding:10px 20px;font-family:var(--ui);font-size:15px;font-weight:700;
+  cursor:pointer;transition:.2s}
+.toc button:hover{background:var(--gold);color:var(--olive-d);transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(198,161,91,.35)}
+.hero .tip{margin-top:16px;font-size:13.5px;color:#CFC6AC}
+
+/* رؤوس الفصول */
+.chapter{margin-top:36px;position:relative;border-radius:22px;overflow:hidden;
+  border:2.5px solid var(--gold);box-shadow:0 14px 36px rgba(74,85,46,.22)}
+.chapter .bg{position:absolute;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.04);transition:transform 6s ease}
+.chapter:hover .bg{transform:scale(1.10)}
+.chapter .veil{position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(74,85,46,.95) 30%,rgba(74,85,46,.60) 100%)}
+.chapter .inner{position:relative;padding:clamp(22px,4vw,42px);color:#F7F2E7}
+.chapter .cno{display:inline-grid;place-items:center;min-width:54px;height:54px;padding:0 10px;
+  border-radius:999px;background:var(--gold);color:#fff;font-size:24px;font-weight:800;
+  box-shadow:0 0 4px rgba(198,161,91,.8), inset 0 -4px 0 rgba(0,0,0,.15)}
+.chapter h2{font-size:clamp(21px,3.6vw,34px);color:var(--gold-l);margin-top:14px;line-height:1.55}
+.chapter .when{color:#E9E0CB;font-size:15px;margin-top:8px;font-weight:700;line-height:1.9}
+
+/* شريط عنوان فرعي */
+.band{margin-top:28px;background:linear-gradient(90deg,var(--gold-l),rgba(231,215,176,0));
+  border-right:6px solid var(--gold);border-radius:0 14px 14px 0;padding:13px 20px;
+  color:var(--olive-d);font-weight:800;font-size:clamp(15px,2.4vw,20px);
+  box-shadow:0 6px 16px rgba(74,85,46,.08)}
+
+/* بطاقات القصة */
+.s-card{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,3vw,34px);align-items:center;
   background:var(--cream);border:1.5px solid var(--gold-l);border-radius:22px;
-  padding:clamp(16px,3vw,30px);margin-top:20px;box-shadow:0 8px 24px rgba(74,85,46,.06)}
-.t-sec.flip .t-txt{order:2}
-.t-sec h3{color:var(--olive-d);font-size:clamp(18px,2.8vw,26px);margin-bottom:10px;
+  padding:clamp(16px,3vw,30px);margin-top:20px;box-shadow:0 8px 24px rgba(74,85,46,.07)}
+.s-card.flip .s-txt{order:2}
+.s-card h3{color:var(--olive-d);font-size:clamp(17px,2.7vw,25px);margin-bottom:10px;
   display:flex;align-items:center;gap:10px}
-.t-sec h3 .no{flex:0 0 40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;
-  display:grid;place-items:center;font-size:18px;font-weight:800}
-.t-sec p{font-size:clamp(15px,2.2vw,19px);line-height:2.05;color:var(--ink);margin-top:8px}
-.t-sec .hl{color:var(--gold-d);font-weight:800}
-.t-fig{margin:0;position:relative}
-.t-fig img{width:100%;height:auto;display:block;border-radius:140px 140px 14px 14px;
-  border:4px solid var(--gold);background:var(--beige2);
-  box-shadow:0 12px 28px rgba(74,85,46,.18)}
-.t-fig figcaption{margin-top:9px;text-align:center;font-size:13.5px;color:var(--olive);
-  line-height:1.7}
-.t-fig figcaption b{color:var(--gold-d)}
+.s-card h3 .dot{flex:0 0 34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;
+  display:grid;place-items:center;font-size:16px;font-weight:800}
+.s-card p{font-size:clamp(14.5px,2.1vw,18.5px);line-height:2.1;color:var(--ink);margin-top:9px}
+.hl{color:var(--gold-d);font-weight:800}
+.s-fig{margin:0}
+.s-fig img{width:100%;height:auto;display:block;border-radius:150px 150px 16px 16px;
+  border:4px solid var(--gold);background:var(--beige2);box-shadow:0 14px 30px rgba(74,85,46,.20)}
+.s-fig figcaption{margin-top:9px;text-align:center;font-size:13.5px;color:var(--olive);line-height:1.75}
+.s-fig figcaption b{color:var(--gold-d)}
 @media(max-width:760px){
-  .t-sec{grid-template-columns:1fr}
-  .t-sec.flip .t-txt{order:0}
-  .t-fig img{border-radius:110px 110px 12px 12px}
+  .s-card{grid-template-columns:1fr}
+  .s-card.flip .s-txt{order:0}
+  .s-fig img{border-radius:110px 110px 12px 12px}
 }
-/* حوار هرقل وأبي سفيان */
-.qa{background:var(--beige2);border:1.5px solid var(--gold-l);border-radius:18px;
-  padding:clamp(14px,2.6vw,24px);margin-top:14px}
-.qa .turn{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
-.qa .turn + .turn{border-top:1.5px dashed var(--gold-l)}
-.qa .who{flex:0 0 auto;font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px;white-space:nowrap}
-.qa .q .who{background:var(--olive-d);color:#fff}
-.qa .a .who{background:var(--gold);color:#fff}
-.qa .say{font-size:clamp(15px,2.2vw,18.5px);line-height:2;color:var(--ink)}
+
+/* الرسالة — رقٌّ مختوم (تفاعلية) */
+.letter{margin-top:20px;position:relative;border-radius:20px;overflow:hidden;
+  border:2.5px solid var(--gold);
+  background:
+    repeating-linear-gradient(0deg,rgba(165,130,47,.05) 0 2px,transparent 2px 7px),
+    linear-gradient(160deg,#FBF5E6,#F2E7CC);
+  box-shadow:0 12px 30px rgba(74,85,46,.14);text-align:center;
+  padding:clamp(20px,4vw,36px)}
+.letter .seal{width:74px;height:74px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#E06B4A,#A53222);color:#FFF3E6;font-size:30px;
+  box-shadow:0 8px 18px rgba(165,50,34,.4), inset 0 -4px 8px rgba(0,0,0,.25);cursor:pointer;
+  transition:.25s;border:2px solid var(--gold);font-family:var(--ui);padding:0}
+.letter .seal:hover{transform:scale(1.07) rotate(-5deg)}
+.letter .ask{margin-top:14px;font-weight:800;color:var(--olive-d);font-size:clamp(15px,2.3vw,19px);
+  cursor:pointer}
+.letter .ask small{display:block;font-weight:600;color:var(--olive);font-size:13.5px;margin-top:6px}
+.letter .body{max-height:0;overflow:hidden;transition:max-height .6s ease,opacity .4s ease;opacity:0;
+  text-align:right}
+.letter.open .body{max-height:560px;opacity:1;margin-top:18px}
+.letter.open .ask{opacity:.4}
+.letter .body .txt{font-family:var(--quran);font-size:clamp(16.5px,2.6vw,23px);line-height:2.35;
+  color:#4A3B1F;text-align:justify;padding:18px 20px;border-radius:14px;
+  background:rgba(255,252,245,.78);border:1.5px dashed var(--gold)}
+.letter .body .from{margin-top:12px;font-size:14px;color:var(--olive);font-weight:700}
+
+/* اختبار هرقل — تفاعلي */
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:22px;background:var(--olive-d);color:#F7F2E7;border-radius:16px;
+  padding:14px 20px;box-shadow:0 6px 0 var(--gold)}
+.quiz-head h3{color:var(--gold-l);font-size:clamp(16px,2.5vw,22px)}
+.quiz-head .cnt{background:var(--gold);color:var(--olive-d);border-radius:999px;
+  padding:6px 16px;font-weight:800;font-size:15px;white-space:nowrap}
+.quiz{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+@media(max-width:760px){.quiz{grid-template-columns:1fr}}
+.qz{background:var(--beige2);border:1.5px solid var(--gold-l);border-radius:16px;
+  padding:15px 18px;cursor:pointer;transition:.22s;text-align:right;font-family:var(--ui)}
+.qz:hover{border-color:var(--gold);transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(74,85,46,.12)}
+.qz.open{background:var(--cream);border-color:var(--gold);
+  box-shadow:0 10px 24px rgba(198,161,91,.22);cursor:default}
+.qz .qq{display:flex;gap:10px;align-items:flex-start;font-weight:800;color:var(--olive-d);
+  font-size:clamp(14.5px,2.1vw,17.5px);line-height:1.95}
+.qz .qn{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;
+  display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:3px}
+.qz .aa{display:none;margin-top:11px;padding-top:11px;border-top:1.5px dashed var(--gold-l);
+  font-size:clamp(14.5px,2.1vw,17px);line-height:2;color:var(--ink)}
+.qz .aa b{color:var(--gold-d)}
+.qz .tap{display:block;margin-top:9px;font-size:12.5px;color:var(--olive);font-weight:700}
+.qz.open .aa{display:block;animation:pop .4s ease}
+.qz.open .tap{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
 /* خلاصة هرقل */
-.verdict{background:var(--olive-d);color:#F7F2E7;border-radius:20px;
-  padding:clamp(18px,3.4vw,34px);margin-top:20px;position:relative;
-  box-shadow:0 12px 30px rgba(74,85,46,.22)}
-.verdict::before{content:'❝';position:absolute;top:-16px;right:22px;font-size:56px;color:var(--gold)}
-.verdict h3{color:var(--gold-l);font-size:clamp(18px,2.7vw,25px);margin-bottom:12px}
-.verdict p{font-size:clamp(15px,2.2vw,19px);line-height:2.15;margin-top:10px}
-.verdict .final{background:rgba(198,161,91,.22);border-right:5px solid var(--gold);
-  border-radius:12px;padding:14px 18px;margin-top:16px;font-weight:700;color:#FFFCF5}
+.verdict2{margin-top:22px;background:linear-gradient(150deg,#4A552E,#3E4826);color:#F7F2E7;
+  border:2.5px solid var(--gold);border-radius:22px;padding:clamp(20px,3.6vw,36px);
+  position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(74,85,46,.28)}
+.verdict2::before{content:'❝';position:absolute;top:-6px;left:24px;font-size:72px;color:rgba(198,161,91,.35)}
+.verdict2 h3{color:var(--gold-l);font-size:clamp(18px,2.8vw,26px);margin-bottom:12px}
+.verdict2 p{font-size:clamp(15px,2.2vw,19px);line-height:2.15;margin-top:10px;color:#EDE5D2}
+.verdict2 .final{background:rgba(198,161,91,.20);border-right:5px solid var(--gold);
+  border-radius:12px;padding:16px 20px;margin-top:16px;font-weight:700;color:#FFFCF5;
+  font-size:clamp(15.5px,2.4vw,20px);line-height:2.15}
+
+/* عبارة الدرس */
+.moral{margin-top:20px;background:linear-gradient(135deg,rgba(198,161,91,.24),rgba(198,161,91,.07));
+  border:2px solid var(--gold);border-radius:18px;padding:clamp(16px,3vw,26px);text-align:center}
+.moral .big{font-size:clamp(17px,2.8vw,25px);font-weight:800;color:var(--olive-d);line-height:1.95}
+.moral .sm{margin-top:8px;font-size:14.5px;color:var(--olive);line-height:1.9}
+
+/* أرقام */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.stat{background:var(--cream);border:2px solid var(--gold-l);border-radius:16px;
+  padding:16px 14px;text-align:center;transition:.2s}
+.stat:hover{border-color:var(--gold);transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(74,85,46,.12)}
+.stat .v{font-size:clamp(26px,4.6vw,40px);font-weight:800;color:var(--gold-d);line-height:1.25}
+.stat .k{margin-top:6px;font-size:13.5px;color:var(--olive);font-weight:700;line-height:1.7}
+.stat.hot{background:var(--olive-d);border-color:var(--gold)}
+.stat.hot .v{color:var(--gold-l)}
+.stat.hot .k{color:#E9E0CB}
+
+/* سلسلة القيادة — تفاعلية */
+.chain{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chain button{background:var(--cream);border:2px solid var(--gold-l);border-radius:999px;
+  padding:10px 20px;font-family:var(--ui);font-weight:800;font-size:15.5px;color:var(--olive-d);
+  cursor:pointer;transition:.2s}
+.chain button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chain button.on{background:var(--olive-d);border-color:var(--gold);color:var(--gold-l);
+  box-shadow:0 6px 16px rgba(74,85,46,.25)}
+.chain-panel{margin-top:14px;background:var(--beige2);border:1.5px solid var(--gold-l);
+  border-radius:16px;padding:clamp(15px,2.8vw,24px);min-height:130px}
+.chain-panel .who{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;
+  padding:5px 16px;font-weight:800;font-size:15px;margin-bottom:10px}
+.chain-panel p{font-size:clamp(14.5px,2.2vw,18px);line-height:2.1;color:var(--ink)}
+.chain-panel .wound{color:#B03A2E;font-weight:800}
+.chain-panel.fade{animation:pop .35s ease}
+
+/* خطاب ابن رواحة */
+.speech{margin-top:18px;background:
+  repeating-linear-gradient(0deg,rgba(165,130,47,.05) 0 2px,transparent 2px 7px),
+  linear-gradient(160deg,#FBF5E6,#F3E9D2);
+  border:2px solid var(--gold);border-right:7px solid var(--gold-d);border-radius:16px;
+  padding:clamp(18px,3.2vw,28px);box-shadow:0 10px 26px rgba(74,85,46,.12);position:relative}
+.speech::before{content:'❝';position:absolute;top:-14px;right:20px;font-size:52px;color:var(--gold)}
+.speech .by{display:inline-block;background:var(--olive-d);color:var(--gold-l);border-radius:999px;
+  padding:5px 16px;font-weight:800;font-size:14px;margin-bottom:10px}
+.speech p{font-family:var(--quran);font-size:clamp(16px,2.5vw,21px);line-height:2.35;color:#4A3B1F}
+
+/* مناورة خالد — مخطّط تفاعلي */
+.mv{margin-top:18px;background:var(--cream);border:2px solid var(--gold-l);border-radius:18px;
+  padding:clamp(16px,3vw,26px)}
+.mv .mv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mv .mv-head b{color:var(--olive-d);font-size:clamp(15px,2.3vw,19px)}
+.mv .mv-btn{background:var(--olive);color:#fff;border:2px solid var(--gold);border-radius:999px;
+  padding:9px 20px;font-family:var(--ui);font-weight:800;font-size:15px;cursor:pointer;transition:.2s}
+.mv .mv-btn:hover{background:var(--olive-d);transform:translateY(-2px)}
+.field{position:relative;height:240px;margin-top:16px;border:2px dashed var(--gold);
+  border-radius:14px;background:linear-gradient(180deg,rgba(147,164,104,.18),rgba(198,161,91,.10));
+  overflow:hidden}
+.blk{position:absolute;display:grid;place-items:center;text-align:center;
+  border-radius:12px;font-weight:800;color:#fff;font-size:14px;line-height:1.5;
+  padding:6px 8px;box-shadow:0 6px 14px rgba(74,85,46,.25);
+  transition:all .8s cubic-bezier(.65,0,.35,1)}
+.blk small{display:block;font-weight:600;font-size:11px;opacity:.92}
+.blk.b-miq{background:#1F7BE0;width:120px;height:54px;top:16px;left:50%;transform:translateX(-50%)}
+.blk.b-mak{background:#8B3BD8;width:120px;height:54px;bottom:16px;left:50%;transform:translateX(-50%)}
+.blk.b-yamn{background:#C98600;width:104px;height:54px;top:50%;right:16px;transform:translateY(-50%)}
+.blk.b-yusr{background:#00A884;width:104px;height:54px;top:50%;left:16px;transform:translateY(-50%)}
+.blk.b-dust{background:#7F9700;width:170px;height:50px;bottom:16px;left:50%;transform:translateX(-50%);
+  display:none}
+.field.after .b-miq{top:auto;bottom:16px}
+.field.after .b-mak{top:16px;bottom:auto}
+.field.after .b-yamn{right:auto;left:16px}
+.field.after .b-yusr{left:auto;right:16px}
+.field.after .b-dust{display:grid;animation:pop .5s ease .5s both}
+.mv .legend{margin-top:10px;font-size:13.5px;color:var(--olive);line-height:1.95;text-align:center}
+
+/* نفقات تبوك */
+.give{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:760px){.give{grid-template-columns:1fr}}
+.give .g{background:var(--cream);border:2px solid var(--gold-l);border-radius:16px;
+  padding:18px 16px;text-align:center;transition:.2s}
+.give .g:hover{border-color:var(--gold);transform:translateY(-4px);
+  box-shadow:0 12px 26px rgba(74,85,46,.14)}
+.give .g .ic{font-size:34px}
+.give .g h4{color:var(--olive-d);font-size:17px;margin-top:8px}
+.give .g .amt{color:var(--gold-d);font-weight:800;font-size:clamp(15.5px,2.3vw,19px);margin-top:6px;
+  line-height:1.75}
+.give .g p{font-size:13.5px;color:var(--olive);margin-top:8px;line-height:1.9}
+.give .g.best{background:linear-gradient(160deg,#4A552E,#5D6B3A);border-color:var(--gold)}
+.give .g.best h4{color:var(--gold-l)}
+.give .g.best .amt{color:#FFF3DC}
+.give .g.best p{color:#DDD5BC}
+
+/* الثلاثة المتخلفون */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:700px){.trio{grid-template-columns:1fr}}
+.trio .t{background:var(--beige2);border:1.5px dashed var(--gold);border-radius:16px;
+  padding:16px;text-align:center}
+.trio .t .nm{font-weight:800;color:var(--olive-d);font-size:16.5px}
+.trio .t .rl{font-size:13.5px;color:var(--olive);margin-top:6px;line-height:1.85}
+
+/* مقدمة الجسر */
+.bridge{margin-top:22px;background:var(--cream);border:2px solid var(--gold-l);border-radius:20px;
+  padding:clamp(18px,3.4vw,30px);box-shadow:0 8px 24px rgba(74,85,46,.07)}
+.bridge p{font-size:clamp(15px,2.3vw,19.5px);line-height:2.2;color:var(--ink)}
+.bridge .lead{color:var(--gold-d);font-weight:800}
+
+/* المصادر */
 .credits{background:var(--cream);border:1.5px dashed var(--gold);border-radius:16px;
   padding:16px 20px;margin-top:22px;font-size:13.5px;color:var(--olive);line-height:2}
 .credits b{color:var(--gold-d)}
+
+/* ظهور تدريجي عند التمرير */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -215,7 +415,7 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="btn big" data-go="board">ابدئي اللعب</button>
-      <button class="btn big ghost" data-go="tafsir">📖 شرح السورة</button>
+      <button class="btn big ghost" data-go="tafsir">📖 قصة الروم</button>
     </div>
     <p class="hint">اضغطي «ابدئي اللعب» للانتقال إلى لوحة الأرقام</p>
   </section>
@@ -296,187 +496,365 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
     <div class="center mt"><button class="btn" data-go="board">العودة إلى لوحة الأرقام</button></div>
   </section>
 
-  <!-- 8) شرح السورة -->
+  <!-- 8) قصة الروم -->
   <section class="view" id="v-tafsir">
     <div class="view-head">
-      <h2>شرح السورة</h2>
+      <h2>قصة الروم</h2>
       <div class="head-pills">
-        <span class="pill gold">الروم في سورة الروم</span>
+        <button class="pill link" data-jump="ch1">قصة 1: هرقل</button>
+        <button class="pill link" data-jump="ch2">قصة 2: مؤتة</button>
+        <button class="pill link" data-jump="ch3">قصة 3: تبوك</button>
         <button class="pill link" data-go="board">لوحة الأرقام</button>
       </div>
     </div>
 
-    <div class="t-cover">
-      <h1>الروم في سورة الروم… من الهزيمة إلى النصر، ومن النصر إلى المواجهة مع المسلمين</h1>
-      <div class="sub">رحلة تاريخية في خلفية نزول السورة ✦ صور من تاريخ ذلك الزمان</div>
+    <div class="hero rv">
+      <div class="orn">✦ ✦ ✦</div>
+      <h1>من بيتِ المقدس إلى تبوك</h1>
+      <div class="sub">ثلاثُ قصصٍ خلفَ سورة الروم: هرقل وأبو سفيان · غزوةُ مؤتة · غزوةُ تبوك</div>
+      <div class="toc">
+        <button data-jump="ch1">1 · هرقل وأبو سفيان</button>
+        <button data-jump="ch2">2 · غزوة مؤتة</button>
+        <button data-jump="ch3">3 · غزوة تبوك</button>
+      </div>
+      <div class="tip">صُوَرٌ من تاريخ ذلك الزمان · عناصرُ تفاعلية — اضغطي وتنقلي بين القصص</div>
     </div>
 
-    <div class="t-sec">
-      <div class="t-txt">
-        <h3><span class="no">١</span> من الروم والفرس؟</h3>
-        <p><span class="hl">الروم هم الإمبراطورية البيزنطية</span>، وكانت من أقوى دول العالم في ذلك الوقت. كانوا في حرب طويلة ومريرة مع <span class="hl">الفرس</span> (الإمبراطورية الساسانية).</p>
-        <p>ظلّ الطرفان يتنازعان على الشرق الأوسط لعقود، حتى انقلب موازين الصراع سنة <span class="hl">614–615 ميلادي</span>.</p>
+    <div class="bridge rv">
+      <p><span class="lead">حين نقرأ سيرة النبي ﷺ، نجد محطتين فارقتين تغيّر فيهما ميزان القوة:</span>
+      انتقلت فيهما الدعوة من الدفاع داخل الجزيرة، إلى إثبات الوجود على أبواب أعظم إمبراطورية في ذلك الزمان —
+      إمبراطورية الروم. <span class="lead">إنهما غزوة مؤتة وغزوة تبوك… قصتان من الثبات والعبقرية والابتلاء.</span></p>
+    </div>
+
+    <!-- ================= الفصل الأول: هرقل ================= -->
+    <div class="chapter rv" id="ch1">
+      <div class="bg" style="background-image:url('img/hagia.jpg')"></div>
+      <div class="veil"></div>
+      <div class="inner">
+        <span class="cno">1</span>
+        <h2>هرقل عظيمُ الروم وأبو سفيان</h2>
+        <div class="when">الرسالة · المجلس · الاختبار · الحكم · البابُ المغلق</div>
       </div>
-      <figure class="t-fig">
-        <img src="img/map.jpg" alt="خريطة الإمبراطورية البيزنطية والساسانية سنة600م">
-        <figcaption><b>الإمبراطورية البيزنطية (الروم) والساسانية (الفرس)</b><br>خريطة للعالم سنة600م — ويكيميديا كومونز</figcaption>
+    </div>
+
+    <div class="band rv">📜 رسالةُ النبي ﷺ… تُفتح فتُقرأ</div>
+
+    <div class="letter rv" id="letter1">
+      <button class="seal" type="button" aria-label="فتح الرسالة">✦</button>
+      <div class="ask">رسالةُ النبي ﷺ إلى هرقل عظيمِ الروم
+        <small>اضغطي على الختم لفتح الرسالة وقراءتها</small></div>
+      <div class="body">
+        <div class="txt">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ، مِنْ مُحَمَدٍ عَبْدِ اللَّهِ وَرَسُولِهِ إِلَى هِرَقْلَ عَظِيمِ الرُّومِ، سَلَامٌ عَلَى مَنِ اتَّبَعَ الْهُدَى. أَمَّا بَعْدُ: فَإِنِّي أَدْعُوكَ بِدِعَايَةِ الْإِسْلَامِ، أَسْلِمْ تَسْلِمْ، يُؤْتِكَ اللَّهُ أَجْرَكَ مَرَّتَيْنِ، فَإِنْ تَوَلَّيْتَ فَإِنَّ عَلَيْكَ إِثْمَ الْأَرِيسِيِّينَ</div>
+        <div class="from">— من رسالة النبي ﷺ إلى هرقل عظيم الروم —</div>
+      </div>
+    </div>
+
+    <div class="s-card rv">
+      <div class="s-txt">
+        <h3><span class="dot">1</span> وصولُ الرسالة… وبحثٌ عن قوم النبي</h3>
+        <p>عندما وصلت رسالة النبي ﷺ إلى <span class="hl">هرقل عظيم الروم وهو في بيت المقدس</span>، أراد أن يتحقق من صدق نبوته، فأمر حاشيته بالبحث في المدينة عمن ينتمي إلى قوم هذا النبي ليناقشه ويسأله عنه مباشرة.</p>
+      </div>
+      <figure class="s-fig">
+        <img src="img/jerusalem.jpg" alt="القدس القديمة">
+        <figcaption><b>بيت المقدس</b> — حيث كانت الرسالة ووصلت إلى هرقل<br>صورة: فيليكس بونفيل</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec flip">
-      <div class="t-txt">
-        <h3><span class="no">٢</span> هزيمةٌ ثقيلة وسقوط القدس</h3>
-        <p>في حوالي سنة <span class="hl">614–615 ميلادي</span>، هُزم الروم هزيمة ثقيلة أمام الفرس، وسقطت مناطق مهمة في أيديهم، <span class="hl">حتى القدس نفسها</span>.</p>
-        <p>كان يبدو للناس أن دولة الروم على وشك الانهيار.</p>
+    <div class="s-card rv flip">
+      <div class="s-txt">
+        <h3><span class="dot">2</span> أبو سفيان يُقدَّم أمام هرقل</h3>
+        <p>صادف وجود <span class="hl">أبي سفيان بن حرب</span> (وكان لا يزال مُشركًا) في بيت المقدس مع قافلة تجارية من قريش؛ فجاءهم رسول هرقل ودعاهم إلى مجلس الملك، فدخلوا عليه وحوله عظماء الروم وبطارقتهم.</p>
+        <p>دعا هرقل ترجمانه، وسأل القافلة: «أيكم أقرب نسبًا بهذا الرجل الذي يزعم أنه نبي؟» فأجاب أبو سفيان: «أنا أقربهم نسبًا». فأمر هرقل أن <span class="hl">يُقدَّم أبو سفيان أمامه</span>، وأن يُجعل أصحابه خلف ظهره، ثم قال لترجمانه: «قل لهم إني سائلٌ هذا عن هذا الرجل، فإن كذبني فكذّبوه».</p>
       </div>
-      <figure class="t-fig">
-        <img src="img/jerusalem.jpg" alt="القدس القديمة في صورة تاريخية">
-        <figcaption><b>القدس القديمة</b> — المدينة التي سقطت في يد الفرس<br>صورة تاريخية لفيليكس بونفيل، القرن19 — ملكية عامة</figcaption>
+      <figure class="s-fig">
+        <img src="img/heraclius.jpg" alt="عملة هرقل">
+        <figcaption><b>هرقل</b> — عملة بيزنطية تحمل صورته<br>سُكّت في عهده</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec">
-      <div class="t-txt">
-        <h3><span class="no">٣</span> فرحٌ في مكة وشمامةٌ بالمسلمين</h3>
-        <p>لما وصل خبر هذه الهزيمة إلى مكة، <span class="hl">فرح كفار قريش فرحًا شديدًا</span>، لأن الفرس كانوا مجوسًا مثلهم في الشرك، بينما الروم أهل كتاب.</p>
-        <p>فشمِتوا بالمسلمين وقالوا: «غلب إخواننا إخوانكم، <span class="hl">وسنغلبكم كما غُلبوا</span>».</p>
+    <div class="speech rv">
+      <span class="by">أبو سفيان — بعد المجلس</span>
+      <p>«فوالله! لولا الحياءُ من أن يؤثروا عليّ كذبًا لكذبتُ عنه!»</p>
+    </div>
+
+    <div class="band rv">👑 اختبارٌ في سبعة أسئلة — اضغطي لتكشف الإجابة</div>
+
+    <div class="quiz-head rv">
+      <h3>أسئلةُ هرقل لأبي سفيان… وصدقُ أبي سفيان</h3>
+      <span class="cnt" id="qzCnt">0 من 7 مكشوفة</span>
+    </div>
+
+    <div class="quiz rv">
+      <div class="qz">
+        <div class="qq"><span class="qn">1</span><span>«كيف نسبه فيكم؟»</span></div>
+        <div class="aa">أجاب أبو سفيان: <b>«هو فينا ذو نسب»</b> — أي: منّا ومن أشرافنا، ليس بدعيًا من بعيد.</div>
+        <span class="tap">اضغطي لتكشفية</span>
       </div>
-      <figure class="t-fig">
-        <img src="img/kaaba.jpg" alt="الكعبة المكرمة والمسجد الحرام في صورة قديمة">
-        <figcaption><b>مكة والكعبة المكرمة</b> — حيث فرح كفار قريش بالهزيمة<br>صورة قديمة لعام1894 — ويكيميديا كومونز</figcaption>
+      <div class="qz">
+        <div class="qq"><span class="qn">2</span><span>«هل قال أحدٌ منكم قبله هذا القول؟ وهل كان من آبائه ملك؟»</span></div>
+        <div class="aa">أجاب: <b>«لا»</b> — لا أحد قال مثله قبله، ولا كان في آبائه ملك.</div>
+        <span class="tap">اضغطي لتكشفية</span>
+      </div>
+      <div class="qz">
+        <div class="qq"><span class="qn">3</span><span>«هل كنتم تتهمونه بالكذب قبل أن يقول ما قال؟»</span></div>
+        <div class="aa">أجاب: <b>«لا»</b> — لم يتهموه بالكذب قبل البعثة، بل كان معروفًا بالصدق.</div>
+        <span class="tap">اضغطي لتكشفية</span>
+      </div>
+      <div class="qz">
+        <div class="qq"><span class="qn">4</span><span>«هل يتبعه أشراركم أم صلحاؤكم؟»</span></div>
+        <div class="aa">أجاب: <b>«بل ضعفاؤهم»</b> — فتبعه الضعفاء، وهو من علامات الرسل (يقال لبعض الأنبياء: <i>لقد آمن به ضعفاء القوم</i>).</div>
+        <span class="tap">اضغطي لتكشفية</span>
+      </div>
+      <div class="qz">
+        <div class="qq"><span class="qn">5</span><span>«هل يزيدون بعد إيمانهم أم ينقصون؟ وهل يرتدّ أحدهم سخطةً لدينه؟»</span></div>
+        <div class="aa">أجاب: <b>«بل يزيدون»</b> — ولم يُعرف ارتدادُ أحدٍ منهم إلا نادرًا قليلًا.</div>
+        <span class="tap">اضغطي لتكشفية</span>
+      </div>
+      <div class="qz">
+        <div class="qq"><span class="qn">6</span><span>«هل يغدر بهم؟ وكيف الحرب بينكم وبينه؟»</span></div>
+        <div class="aa">أجاب: <b>«لا يغدر»</b> — والحربُ بيننا وبينه سجال: ينال منا وننال منه.</div>
+        <span class="tap">اضغطي لتكشفية</span>
+      </div>
+      <div class="qz">
+        <div class="qq"><span class="qn">7</span><span>«ماذا يأمركم؟»</span></div>
+        <div class="aa">أجاب: <b>«يعبدون الله وحده ولا يشركون به شيئًا، ويتركون ما يقول آباؤهم، ويأمرون بالصلاة والصدق والعفاف والصلة»</b>.</div>
+        <span class="tap">اضغطي لتكشفية</span>
+      </div>
+    </div>
+
+    <div class="verdict2 rv">
+      <h3>خلاصةُ هرقل بعد أن سمع الجواب الصادق</h3>
+      <p>أعلن أمام حاشيته أن كل صفةٍ ذُكرت هي <b>علامةٌ أكيدة على صدق نبوته</b>: فالرسل تُبعث في نسب قومها، ولا تكذب على الله، ويتبعها الضعفاء، ويزداد إيمان أتباعها ولا يرتدّون، ولا تغدر، وتُبتلى في الحرب ثم تكون لها العاقبة، وتأمر بالتوحيد ومكارم الأخلاق.</p>
+      <div class="final">«فإن كان ما تقول حقًا فسيملك موضعَ قدميّ هاتين! وقد كنتُ أعلم أنه خارج، ولم أكن أظن أنه منكم، فلو أني أعلم أني أخلص إليه لتجشّمتُ لقاءه، ولو كنتُ عنده لغسلتُ عن قدميه».</div>
+    </div>
+
+    <div class="s-card rv">
+      <div class="s-txt">
+        <h3><span class="dot">3</span> المجلسُ المغلق في حمص</h3>
+        <p>جمع هرقل عظماء الروم وبطارقتهم في قصرٍ له في <span class="hl">حمص</span>، وأمر بإغلاق الأبواب بإحكام، ثم عرض عليهم الإسلام قائلًا: «يا معشر الروم، هل لكم في الفلاح والرشد، وأن يثبت ملككم، فتبايعوا هذا النبي؟»</p>
+        <p>فما إن سمعوا كلامه حتى <span class="hl">نفرت قلوبهم وحاصوا حيصة حمرِ الوحش</span> يتدافعون نحو الأبواب ليهربوا — فوجدوها مغلقة! فلما رأى شدة كراهيتهم وخاف على عرشه وحياته، تراجع فورًا: «إني قلتُ مقالتي آنفًا أختبرُ بها شدّتكم على دينكم، فقد رأيت!» فسجدوا له ورضوا عنه.</p>
+      </div>
+      <figure class="s-fig">
+        <img src="img/homs.jpg" alt="حمص">
+        <figcaption><b>حمص</b> — حيث اجتمع المجلسُ المغلق<br>صورة: Koroane</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec flip">
-      <div class="t-txt">
-        <h3><span class="no">٤</span> البشارة تنزل في هذا الجو</h3>
-        <p>في هذا الجو نزلت <span class="hl">أوائل سورة الروم</span>، وفيها بشارة عظيمة من الله:</p>
-        <p>أن الروم هُزموا الآن، لكنهم <span class="hl">سيغلبون الفرس خلال بضع سنين</span>، ويومها سيفرح المؤمنون بنصر الله.</p>
+    <div class="moral rv">
+      <div class="big">فبذلك آثرَ هرقلُ ملكَه على الحق</div>
+      <div class="sm">عرف الحقًّا وشهِد له… ثمّ اختار عرشه — درسٌ لكل من يُقدِّم الدنيا على الآخرة.</div>
+    </div>
+
+    <!-- ================= الفصل الثاني: مؤتة ================= -->
+    <div class="chapter rv" id="ch2">
+      <div class="bg" style="background-image:url('img/mutah_battle.jpg')"></div>
+      <div class="veil"></div>
+      <div class="inner">
+        <span class="cno">2</span>
+        <h2>غزوةُ مؤتة — الملحمةُ العظيمة</h2>
+        <div class="when">الغدر · ثلاثة آلاف · القيادةُ المتسلسلة · عبقريةُ خالد</div>
       </div>
-      <figure class="t-fig">
-        <img src="img/quran.jpg" alt="مصحف كوفي قديم بخط كوفي">
-        <figcaption><b>مصحف بخط كوفي قديم</b> — نزلت أوائل السورة بمكة<br>صورة: فياتشيسلاف كيريلين — ويكيميديا كومونز</figcaption>
+    </div>
+
+    <div class="s-card rv">
+      <div class="s-txt">
+        <h3><span class="dot">1</span> رسولٌ يُقتل في الطريق</h3>
+        <p>أرسل النبي ﷺ <span class="hl">الحارث بن عمير الأزدي</span> برسالته إلى عظيم بصرى، فلقيه <span class="hl">شُراحيل الغسّاني</span> — وأهل الشام أهل غدر — فقتله وهو رسولاً، وسبى معه نساءً من قومه! فكان ذلك إعلان حربٍ صريح.</p>
+        <p>فلم يتردد النبي ﷺ لحظة، بل فتح عليهم بابًا ثالثًا: جهّز جيشًا من <span class="hl">ثلاثة آلاف</span> مقاتل في جمادى الأولى من السنة الثامنة للهجرة.</p>
+      </div>
+      <figure class="s-fig">
+        <img src="img/bosra.jpg" alt="بصرى">
+        <figcaption><b>بصرى</b> — قلعة بصرى حيث جرى الغدر<br>صورة: Vyacheslav Argenberg</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec">
-      <div class="t-txt">
-        <h3><span class="no">٥</span> تحقَّق الوعد… معركة نينوى</h3>
-        <p>وتحقق الوعد الإلهي سنة <span class="hl">627 ميلادي في معركة نينوى</span>، حيث انتصر <span class="hl">هرقل إمبراطور الروم</span> انتصارًا كبيرًا على الفرس.</p>
-        <p>فرحم المؤمنون بنصر الله كما بشرتهم السورة، وثبت أن وعد الله حق.</p>
+    <div class="s-card rv flip">
+      <div class="s-txt">
+        <h3><span class="dot">2</span> جيشٌ من ثلاثة آلاف… وقيادةٌ متسلسلة</h3>
+        <p>اختار النبي ﷺ لهذه الغزوة <span class="hl">قيادةً متسلسلةً</span> في مشهدٍ نادر، فقال: «أميرُ الناسِ زيدُ بن حارثة، فإن قُتل فجعفرُ بن أبي طالب، فإن قُتل فعبدُ اللهِ بن رواحة».</p>
+        <p>وسار الجيش شمالًا حتى بلغوا <span class="hl">معان</span> — ثمّ بدأت الملحمة.</p>
       </div>
-      <figure class="t-fig">
-        <img src="img/nineveh.jpg" alt="رسم تاريخي لمعركة نينوى627">
-        <figcaption><b>معركة نينوى627م</b> — انتصار الروم على الفرس<br>رسم تاريخي لمحمد عادل رايس — ويكيميديا كومونز</figcaption>
+      <figure class="s-fig">
+        <img src="img/mutah.jpg" alt="موضع غزوة مؤتة">
+        <figcaption><b>موضع غزوة مؤتة</b> في الأردن اليوم<br>صورة: بشار طبّاح</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec flip">
-      <div class="t-txt">
-        <h3><span class="no">٦</span> غزوة مؤتة… أول القتال</h3>
-        <p>بعد هذا النصر بوقت قصير، بدأت أولى المواجهات بين المسلمين والروم: في سنة <span class="hl">8 هـ</span> كانت <span class="hl">غزوة مؤتة</span>، أول قتال مباشر.</p>
-        <p>أرسل النبي ﷺ جيشًا بقيادة زيد بن حارثة، ثم جعفر بن أبي طالب، ثم عبد الله بن رواحة، <span class="hl">واستشهد الثلاثة</span>، وتولى خالد بن الوليد القيادة وانسحب بالجيش بحكمة.</p>
+    <div class="band rv">⚔️ معان — المواجهةُ الكبرى</div>
+
+    <div class="stats rv">
+      <div class="stat hot"><div class="v">3,000</div><div class="k">مسلمٌ في مؤتة</div></div>
+      <div class="stat"><div class="v">200,000</div><div class="k">رومانٌ وحلفاؤهم</div></div>
+      <div class="stat"><div class="v">2</div><div class="k">ليلتان من المشورة</div></div>
+    </div>
+
+    <div class="bridge rv">
+      <p>كان الرومُ قد ساروا في أرضهم حتى بلغوا مؤتة، فوقف المسلمون يتشاورون: هل يكتبون للنبي ﷺ فيطلب المدد، أم يمضون؟
+      فوقف <span class="lead">عبد الله بن رواحة</span> يشجع الناس ويُحمّسهم، فأنشد:</p>
+    </div>
+
+    <div class="speech rv">
+      <span class="by">عبد الله بن رواحة — الخطاب</span>
+      <p>«يا قوم! والله إنّ التي تكرهون للتي خرجتم تطلبون: الشهادة! وما نقاتل الناس بعددٍ ولا قوةٍ ولا كثرة، ما نقاتلهم إلا بهذا الدينِ الذي أكرمنا اللهُ به، فانطلقوا فإنما هي إحدى الحسنيين: إما ظهورٌ وإما شهادة».</p>
+    </div>
+
+    <div class="band rv">🎗️ الرايةُ تنتقل… والشهادة — اضغطي على كل قائد</div>
+
+    <div class="chain rv">
+      <button class="on" data-lead="zaid">زيد بن حارثة</button>
+      <button data-lead="jaafar">جعفر بن أبي طالب</button>
+      <button data-lead="abdullah">عبد الله بن رواحة</button>
+      <button data-lead="khalid">خالد بن الوليد</button>
+    </div>
+    <div class="chain-panel rv" id="chainPanel">
+      <span class="who">زيد بن حارثة — الأميرُ الأول</span>
+      <p>أولُ من أخذ الراية فقاتل حتى <span class="wound">مزّقته الرماح</span> واستُشهد — رضي الله عنه.</p>
+    </div>
+
+    <div class="s-card rv flip">
+      <div class="s-txt">
+        <h3><span class="dot">3</span> عبقريةُ خالد… وتسعةُ أسياف</h3>
+        <p>سقط القادةُ الثلاثةُ فاختار المسلمون بالاتفاق <span class="hl">خالد بن الوليد</span> — الذي كان حديثَ عهدٍ بالإسلام — فتحلّى بالقيادة وواصل الملحمة بعبقريةٍ لم يشهد لها نظيرًا.</p>
+        <p>قاتل خالد بقيةَ اليوم حتى <span class="hl">تكسّرت في يده تسعةُ أسياف</span>! فلما جاء الليل، أعاد ترتيبَ الجيش: جعل <span class="hl">المقدمةَ مؤخرةً، والميمنةَ ميسرةً</span>، وأمر جماعةً أن تثيرَ الغبارَ ويحدثوا جلبةً خلف الجيش مع الفجر.</p>
       </div>
-      <figure class="t-fig">
-        <img src="img/mutah.jpg" alt="موضع غزوة مؤتة في الأردن">
-        <figcaption><b>موضع غزوة مؤتة</b> في الأردن اليوم<br>صورة: بشار طبّاح — ويكيميديا كومونز</figcaption>
+      <figure class="s-fig">
+        <img src="img/khalid.jpg" alt="خالد بن الوليد يقاتل البيزنطيين">
+        <figcaption><b>خالد بن الوليد</b> — يقاتل البيزنطيين<br>رسمٌ من كتاب قصصي</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec">
-      <div class="t-txt">
-        <h3><span class="no">٧</span> غزوة تبوك… والرعب من الله</h3>
-        <p>ثم في سنة <span class="hl">9 هـ</span> كانت <span class="hl">غزوة تبوك</span>. خرج النبي ﷺ بنفسه على رأس جيش كبير بعدما بلغه أن الروم يجمعون جيشًا لمهاجمة المسلمين.</p>
-        <p>لكن الروم لم يخرجوا للقتال. <span class="hl">لماذا؟</span><br>لأن الله ألقى <span class="hl">الرعب في قلوبهم</span>، كما أخبر النبي ﷺ أنه نُصر بالرعب مسيرة شهر.</p>
-        <p>فلما سمعوا بخبر الجيش الإسلامي الكبير القادم، تفرقوا وانسحبوا، ولم يواجهوا المسلمين.</p>
+    <div class="band rv">🌙 مناورةُ خالد الليلية — اضغطي لترى الترتيب الجديد</div>
+
+    <div class="mv rv">
+      <div class="mv-head">
+        <b>ترتيبُ الجيش قبل المناورة وبعدها</b>
+        <button class="mv-btn" id="mvBtn" type="button">⚔️ اضغطي لترى ترتيب خالد بعد</button>
       </div>
-      <figure class="t-fig">
-        <img src="img/tabuk.jpg" alt="قلعة تبوك التاريخية">
-        <figcaption><b>قلعة تبوك</b> في شمال غرب الجزيرة العربية<br>صورة: amanderson2 — ويكيميديا كومونز</figcaption>
+      <div class="field" id="mvField">
+        <div class="blk b-miq">المقدمة<small>أمام العدو</small></div>
+        <div class="blk b-mak">المؤخرة<small>خلف الجيش</small></div>
+        <div class="blk b-yamn">الميمنة<small>الجناح الأيمن</small></div>
+        <div class="blk b-yusr">الميسرة<small>الجناح الأيسر</small></div>
+        <div class="blk b-dust">الغبارُ والجلبة<small>مع الفجر — خلف الجيش</small></div>
+      </div>
+      <div class="legend">المقدمةُ تصبحُ مؤخرةً، والميمنةُ تصبحُ ميسرةً… وقطعةٌ من الفرسان تثيرُ الغبارَ وتُحدثُ الجلبةَ خلف الجيشِ مع الفجر.</div>
+    </div>
+
+    <div class="bridge rv">
+      <p>فلما رآهم الروم ظنّوا أن <span class="lead">مددًا جديدًا وصل من المدينة</span>، فدبّ الرعبُ في قلوبهم — فانسحب خالدٌ بالجيشِ بانتظامٍ تامٍّ دون أن يُبَدَ منه رجل، وعاد إلى المدينة وقد سماه النبي ﷺ يومها: <span class="lead">«سيفُ الله المسلول»</span>.</p>
+    </div>
+
+    <div class="moral rv">
+      <div class="big">سيفُ الله المسلول</div>
+      <div class="sm">من مناورةٍ ليليةٍ وإنسحابٍ منظّم… ولم يُبَد من الجيش رجل — الانتصارُ بالثبات والحِيلة، لا بالعدد.</div>
+    </div>
+
+    <!-- ================= الفصل الثالث: تبوك ================= -->
+    <div class="chapter rv" id="ch3">
+      <div class="bg" style="background-image:url('img/tabuk.jpg')"></div>
+      <div class="veil"></div>
+      <div class="inner">
+        <span class="cno">3</span>
+        <h2>غزوةُ تبوك — غزوةُ العسرة</h2>
+        <div class="when">الأنباء · المسيرة · النفقات · الثلاثة · النصرُ بالرعب</div>
+      </div>
+    </div>
+
+    <div class="s-card rv">
+      <div class="s-txt">
+        <h3><span class="dot">1</span> الأنباءُ والقرار: مسيرةٌ سبعمئة كيلومتر</h3>
+        <p>بعد مؤتة بعام، وصلت الأخبار أن قيصرَ الروم <span class="hl">هرقل</span> — الذي عرف صدقَ النبي بالأمس واختار ملكَه — قد جمع جيوشًا جرّارة يريد أن يباغتَ المسلمينَ في عقر دارهم.</p>
+        <p>وقرر النبي ﷺ أن يخرج لملاقاتهم في حدود الشام، في مسافةٍ تقارب <span class="hl">سبعمئة كيلومتر</span>!</p>
+      </div>
+      <figure class="s-fig">
+        <img src="img/map.jpg" alt="خريطة المنطقة">
+        <figcaption><b>خريطة المنطقة</b> — مسيرةُ المسلمين نحو حدود الشام<br>صورة: Getoryk</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec flip">
-      <div class="t-txt">
-        <h3><span class="no">٨</span> هرقل يستدعي أبا سفيان</h3>
-        <p>بعد صلح الحديبية، أرسل النبي ﷺ <span class="hl">رسالة إلى هرقل</span> يدعوه إلى الإسلام.</p>
-        <p>استدعى هرقل أبا سفيان وكان معه رجال من قريش، وسألهم أمام عظماء الروم، وقال للمترجم: «إني سائل هذا عن هذا الرجل، <span class="hl">فإن كذبني فكذبوه</span>».</p>
+    <div class="s-card rv flip">
+      <div class="s-txt">
+        <h3><span class="dot">2</span> غزوةُ العسرة</h3>
+        <p>كان الاختبارُ قاسيًا حتى سُمّيت بـ<span class="hl">«غزوة العسرة»</span>: حرٌّ لاهب، والثمارُ قد طابت، والفقرُ شديد؛ حتى كان <span class="hl">العشرةُ يتعاقبون على البعير الواحد</span>!</p>
+        <p>فظهر معدنُ الصادقين، وفُضح المنافقون.</p>
       </div>
-      <figure class="t-fig">
-        <img src="img/heraclius.jpg" alt="عملة تحمل صورة الإمبراطور هرقل">
-        <figcaption><b>عملة الإمبراطور هرقل</b> (610–641م)<br>عملة بيزنطية فضية — ملكية عامة</figcaption>
+      <figure class="s-fig">
+        <img src="img/tabuk2.jpg" alt="تبوك">
+        <figcaption><b>تبوك</b> — أرضُ العسرة<br>صورة: CC BY</figcaption>
       </figure>
     </div>
 
-    <div class="t-sec">
-      <div class="t-txt">
-        <h3><span class="no">٩</span> الأسئلة والأجوبة</h3>
-        <p>ثم بدأ هرقل يسأله سؤالًا بعد سؤال، وأبو سفيان يجيب دون تكلف:</p>
-        <div class="qa">
-          <div class="turn q"><span class="who">هرقل</span><span class="say">كيف نسبه فيكم؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">هو فينا ذو نسب.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">هل قال هذا القول أحد منكم قبله؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">هل كان من آبائه من ملك؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">فأشراف الناس يتبعونه أم ضعفاؤهم؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">بل ضعفاؤهم.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">هل يزيدون أم ينقصون؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">بل يزيدون.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">هل يرتد أحد منهم سخطة لدينه بعد أن يدخل فيه؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">فهل كنتم تتهمونه بالكذب قبل أن يقول ما قال؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا.</span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">فهل يغدر؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">لا، ونحن منه في مدة لا ندري ما هو فاعل فيها. <small>(قال أبو سفيان: ولم يمكني كلمة أدخل فيها شيئًا غير هذه الكلمة)</small></span></div>
-          <div class="turn q"><span class="who">هرقل</span><span class="say">بماذا يأمركم؟</span></div>
-          <div class="turn a"><span class="who">أبو سفيان</span><span class="say">يقول: اعبدوا الله وحده ولا تشركوا به شيئًا، واتركوا ما يقول آباؤكم، ويأمرنا بالصلاة والصدق والعفاف والصلة.</span></div>
-        </div>
+    <div class="band rv">💰 النفقاتُ التي أذهلت كلَّ أحد</div>
+
+    <div class="give rv">
+      <div class="g">
+        <div class="ic">👴</div>
+        <h4>أبو بكر الصديق</h4>
+        <div class="amt">أنفق مالَه كلَّه</div>
+        <p>ما نَفِق من ماله شيئًا إلا وضَعَه في سبيل الله.</p>
       </div>
-      <figure class="t-fig">
-        <img src="img/hagia.jpg" alt="آيا صوفيا في إسطنبول">
-        <figcaption><b>آيا صوفيا في القسطنطينية</b> — مقرّ عظماء الروم الذين استشارهم هرقل<br>صورة: متحف ريجكس — CC0</figcaption>
+      <div class="g">
+        <div class="ic">🤝</div>
+        <h4>عمر بن الخطاب</h4>
+        <div class="amt">جاء بنصفِ ماله</div>
+        <p>لِمَ يُبقي من ماله شيئًا؟ «ليجعله نصيبًا من نصيبه».</p>
+      </div>
+      <div class="g best">
+        <div class="ic">👑</div>
+        <h4>عثمان بن عفان</h4>
+        <div class="amt">جهّز ثُلثَ الجيش: 900 بعيرٍ + 100 فرسٍ + 1000 دينار</div>
+        <p>قال له النبي ﷺ: «ما ضرَّ عثمانَ ما عمل بعد اليوم».</p>
+      </div>
+    </div>
+
+    <div class="bridge rv">
+      <p>وجاء <span class="lead">الفقراءُ البكّاؤون</span> يتولّون وأعينُهم تفيضُ من الدمع حزنًا ألا يجدوا ما يُنفقون — وتخلّف <span class="lead">المنافقون</span> بالأعذار.</p>
+    </div>
+
+    <div class="s-card rv">
+      <div class="s-txt">
+        <h3><span class="dot">3</span> ثلاثةٌ من الصادقين… ثمّ توبةٌ من السماء</h3>
+        <p>تخلّف ثلاثةٌ من الصادقين بغير عذر: <span class="hl">كعب بن مالك</span> و<span class="hl">هلال بن أمية</span> و<span class="hl">مرارة بن الربيع</span> — فأنزل الله فيهم آياتَ <span class="hl">سورة التوبة</span>، ثمّ تاب على الثلاثة بعد <span class="hl">خمسين ليلةً</span> من الابتلاء.</p>
+      </div>
+      <figure class="s-fig">
+        <img src="img/quran.jpg" alt="مصحف قديم">
+        <figcaption><b>مصحفٌ عتيق</b> — نزلت آياتُ التوبةِ في الثلاثةِ المتخلفين<br>صورة: في. كيريلين</figcaption>
       </figure>
     </div>
 
-    <div class="verdict">
-      <h3>فتَح هرقل ثمَّته:</h3>
-      <p>سألتُك عن نسبه فزعمت أنه فيكم ذو نسب، وكذلك الرسل تُبعث في نسب قومها. وسألتك هل قال أحد منكم هذا القول قبله فزعمت أن لا، فقلتُ: لو كان أحد قال هذا القول قبله لقلتُ رجل يتأسى بقول قيل قبله. وسألتك هل كان من آبائه من ملك فزعمت أن لا، قلتُ: فلو كان من آبائه من ملك قلتُ رجل يطلب ملك أبيه.</p>
-      <p>وسألتك هل كنتم تتهمونه بالكذب قبل أن يقول ما قال فزعمت أن لا، فقد أعرف أنه لم يكن ليذر الكذب على الناس ويكذب على الله. وسألتك أشراف الناس اتبعوه أم ضعفاؤهم فزعمت أن ضعفاءهم اتبعوه، وهم أتباع الرسل. وسألتك هل يزيدون أم ينقصون فزعمت أنهم يزيدون، وكذلك أمر الإيمان حتى يتم.</p>
-      <p>وسألتك هل يرتد أحد سخطة لدينه بعد أن يدخل فيه فزعمت أن لا، وكذلك الإيمان حين تخالط بشاشته القلوب. وسألتك هل يغدر فزعمت أن لا، وكذلك الرسل لا تغدر. وسألتك بماذا يأمركم فزعمت أنه يأمركم أن تعبدوا الله ولا تشركوا به شيئًا، وينهاكم عن عبادة الأوثان، ويأمركم بالصلاة والصدق والعفاف…</p>
-      <div class="final">فإن كان ما تقول حقًا فسيملك موضع قدمي هاتين، وقد كنت أعلم أنه خارج، لم أكن أظن أنه منكم، فلو أني أعلم أني أخلص إليه لتجشمت لقاءه، ولو كنت عنده لغسلت عن قدمه.</div>
+    <div class="band rv">🎯 النصرُ بالرعب</div>
+
+    <div class="stats rv">
+      <div class="stat hot"><div class="v">30,000</div><div class="k">أكبرُ جيشٍ قاده النبي ﷺ في حياته</div></div>
+      <div class="stat"><div class="v">20</div><div class="k">ليلةً عسكرًا في تبوك</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">قتال — انتصر بالرعب</div></div>
     </div>
 
-    <div class="t-sec">
-      <div class="t-txt">
-        <h3><span class="no">١٠</span> قراءةُ الكتاب… ثمَّ تراجعٌ وموتٌ على النصرانية</h3>
-        <p>ثم دعا بكتاب رسول الله ﷺ فقرأه، وفيه دعوته إلى الإسلام.</p>
-        <p>وبعد ذلك جمع هرقل عظماء الروم وعرض عليهم الدخول في الإسلام، فلما رأى <span class="hl">نفورهم الشديد وخاف على ملكه</span>، تراجع وقال إنه كان يختبر ثباتهم فقط، <span class="hl">ولم يُسلم، ومات على نصرانيته</span>.</p>
-      </div>
-      <figure class="t-fig">
-        <img src="img/sepulchre.jpg" alt="كنيسة القيامة في القدس">
-        <figcaption><b>كنيسة القيامة في القدس</b> — هرقل مات على نصرانيته عام641م<br>لوحة للويس ماير1810 — ملكية عامة</figcaption>
-      </figure>
+    <div class="bridge rv">
+      <p>فلما سمع جيشُ الرومَ بزحفِ هذا الجيشِ وهذا الإيمانِ الذي رأوه في مؤتة، <span class="lead">تفرّقوا ولم يجرؤوا على المواجهة</span>! فانتصر المسلمون بالرعبِ دون قتال، وصالح النبي ﷺ أمراءَ الحدود، وعاد إلى المدينةِ مرفوعَ الرأس، وقد مهّد الطريقَ لفتح الشامِ كلِّه.</p>
     </div>
 
-    <div class="credits">
-      <b>مصادر الصور:</b> جميع الصور من ويكيميديا كومونز برخص مفتوحة —
-      خريطة600م (Getoryk، CC BY-SA3.0) · القدس (فيليكس بونفيل، ملكية عامة) ·
-      الكعبة1894 (CC BY-SA4.0) · مصحف كوفي (في. كيريلين، CC BY-SA4.0) ·
-      معركة نينوى (محمد عادل رايس، CC BY-SA3.0) · مؤتة (بشار طبّاح، CC BY-SA4.0) ·
-      قلعة تبوك (amanderson2، CC BY2.0) · عملة هرقل (ملكية عامة) · آيا صوفيا (متحف ريجكس، CC0) ·
-      كنيسة القيامة (لويس ماير1810، ملكية عامة).
+    <div class="moral rv">
+      <div class="big">ثلاثُ قصصٍ… وسورةٌ واحدة</div>
+      <div class="sm">هزيمةٌ تحقَّق بها وعدٌ · وثباتٌ في مؤتة · وابتلاءٌ في تبوك — وكلُّها تُروى لمن تُسمَّع سورةَ الروم.</div>
+    </div>
+
+    <div class="credits rv">
+      <b>مصادر الصور:</b>
+      بيت المقدس — فيليكس بونفيل (ملكية عامة) · هرقل — عملة بيزنطية (ملكية عامة) · حمص — Koroane (CC BY-SA 4.0) ·
+      بصرى — Vyacheslav Argenberg (CC BY 4.0) · موضع مؤتة — بشار طبّاح (CC BY-SA 4.0) · خالد بن الوليد — رسم من كتاب قصصي (ملكية عامة) ·
+      خريطة المنطقة — Getoryk (CC BY-SA 3.0) · تبوك — amanderson2 (CC BY 2.0) ومصدر آخر (CC BY 2.0) · مصحف عتيق — في. كيريلين (CC BY-SA 4.0) ·
+      آيا صوفيا — متحف ريجكس (CC0) · معركة مؤتة — بشار طبّاح (CC BY-SA 4.0).
     </div>
 
     <div class="center mt"><button class="btn" data-go="board">إلى لوحة الأرقام</button></div>
 
   </section>
-
 </main>
 
 <nav class="nav">
   <button data-go="cover">الغلاف</button>
-  <button data-go="tafsir">📖 شرح السورة</button>
+  <button data-go="tafsir">📖 قصة الروم</button>
   <button data-go="board">لوحة الأرقام</button>
   <button data-go="completion">تحدي الإكمال</button>
   <button data-go="score">نجمة الإتقان</button>
@@ -718,6 +1096,95 @@ document.addEventListener('keydown', e => {
     }
   }
 });
+/* ---------- قصة الروم: عناصر تفاعلية ---------- */
+(function(){
+  /* فتح/طيّ الرسالة */
+  const letter = document.getElementById('letter1');
+  if(letter){
+    const toggle = () => {
+      letter.classList.toggle('open');
+      beep(letter.classList.contains('open') ? 980 : 640, .09, 'sine', .045);
+    };
+    letter.querySelector('.seal').addEventListener('click', toggle);
+    letter.querySelector('.ask').addEventListener('click', toggle);
+  }
+
+  /* اختبار هرقل: كشف الإجابات */
+  const qzs = Array.from(document.querySelectorAll('#v-tafsir .qz'));
+  const cnt = document.getElementById('qzCnt');
+  function paintQz(){
+    if(!cnt) return;
+    const n = qzs.filter(q => q.classList.contains('open')).length;
+    cnt.textContent = n + ' من ' + qzs.length + ' مكشوفة';
+    if(n === qzs.length) cnt.textContent = '🎉 اكتمل الاختبار — ' + qzs.length + ' من ' + qzs.length;
+  }
+  qzs.forEach(q => q.addEventListener('click', () => {
+    if(q.classList.contains('open')) return;
+    q.classList.add('open');
+    beep(860, .07, 'sine', .04);
+    setTimeout(() => beep(1180, .08, 'sine', .035), 70);
+    paintQz();
+  }));
+  paintQz();
+
+  /* سلسلة القيادة */
+  const CHAIN = {
+    zaid:  {who:'زيد بن حارثة — الأمير الأول',
+            say:'أول من أخذ الراية فقاتل حتى <span class="wound">مزّقته الرماح</span> واستُشهد — رضي الله عنه.'},
+    jaafar:{who:'جعفر بن أبي طالب — الأمير الثاني',
+            say:'اقتحم الصفوف؛ <span class="wound">قُطعت يمينه</span> فأخذ الراية بشماله، <span class="wound">فَقُطعت شماله</span> فاحتضنها بعضديه حتى استُشهد. وقد وُجد في جسده <span class="wound">بضعٌ وتسعون ضربة</span> ما بين طعنة برمح ورمية بسهم — كلها في مُقدَّم جسده!'},
+    abdullah:{who:'عبد الله بن رواحة — الأمير الثالث',
+            say:'تردد لحظةً ثم أنشد يُثبّت نفسه وتقدّم، فقاتل حتى نال الشهادة — رضي الله عنه.'},
+    khalid: {who:'خالد بن الوليد — القائد الرابع',
+            say:'سقط القادة الثلاثة… فاختار المسلمون بالاتفاق <span class="wound">خالد بن الوليد</span> الذي كان حديث عهد بالإسلام — فتحلّى بالقيادة وواصل الملحمة بعبقرية لم يشهد لها نظيرًا.'}
+  };
+  const chainBtns = Array.from(document.querySelectorAll('#v-tafsir .chain button'));
+  const chainPanel = document.getElementById('chainPanel');
+  chainBtns.forEach(b => b.addEventListener('click', () => {
+    const d = CHAIN[b.dataset.lead];
+    if(!d || !chainPanel) return;
+    chainBtns.forEach(x => x.classList.toggle('on', x === b));
+    chainPanel.innerHTML = '<span class="who">' + d.who + '</span><p>' + d.say + '</p>';
+    chainPanel.classList.remove('fade');
+    void chainPanel.offsetWidth;
+    chainPanel.classList.add('fade');
+    beep(760, .07, 'triangle', .04);
+  }));
+
+  /* مناورة خالد الليلية */
+  const mvBtn = document.getElementById('mvBtn');
+  const field = document.getElementById('mvField');
+  if(mvBtn && field){
+    mvBtn.addEventListener('click', () => {
+      const after = field.classList.toggle('after');
+      mvBtn.textContent = after ? '↺ إعادة إلى الترتيب الأول' : '⚔️ اضغطي لترى ترتيب خالد بعد';
+      beep(after ? 520 : 780, .1, 'triangle', .05);
+    });
+  }
+
+  /* التنقّل بين القصص */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-jump]');
+    if(!b) return;
+    const el = document.getElementById(b.dataset.jump);
+    if(el){
+      beep(720, .06, 'sine', .04);
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+
+  /* ظهور تدريجي عند التمرير */
+  const rvs = Array.from(document.querySelectorAll('#v-tafsir .rv'));
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }
+    }), {threshold:.10, rootMargin:'0px 0px -40px 0px'});
+    rvs.forEach(el => io.observe(el));
+  }else{
+    rvs.forEach(el => el.classList.add('on'));
+  }
+})();
+
 route();
 </script>
 </body>
