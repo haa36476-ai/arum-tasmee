@@ -394,6 +394,118 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
 @media(prefers-reduced-motion:reduce){
   .rv{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* ===== التحديث الشامل: مقدمة تاريخية وخط زمني وعبرات وسؤال ===== */
+.tagline{margin-top:12px;font-family:var(--quran);font-size:clamp(15px,2.3vw,20px);
+  color:var(--gold-l);letter-spacing:.5px;font-weight:700}
+
+/* المقدمة التاريخية */
+.intro{margin-top:26px;background:linear-gradient(160deg,#F7F1E2,#EFE6D0);
+  border:2.5px solid var(--gold);border-radius:22px;overflow:hidden;
+  box-shadow:0 12px 30px rgba(74,85,46,.10)}
+.intro .i-head{text-align:center;padding:clamp(18px,3.4vw,30px) clamp(18px,3.6vw,34px) 0}
+.intro .i-orn{color:var(--gold);letter-spacing:10px;font-size:15px}
+.intro .i-head h2{font-size:clamp(20px,3.4vw,32px);color:var(--olive-d);margin-top:10px;line-height:1.6}
+.intro .i-body{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(16px,3vw,30px);
+  align-items:start;padding:clamp(16px,3vw,26px) clamp(18px,3.6vw,34px) 0}
+.intro .i-txt p{font-size:clamp(14.8px,2.15vw,18.5px);line-height:2.2;color:var(--ink);margin-top:10px}
+.intro .i-txt p.lead{color:var(--gold-d);font-weight:800}
+.intro .i-fig{margin:0}
+.intro .i-fig img{width:100%;height:auto;display:block;border-radius:14px;
+  border:4px solid var(--gold);box-shadow:0 12px 26px rgba(74,85,46,.18)}
+.intro .i-fig figcaption{margin-top:8px;font-size:13px;color:var(--olive);line-height:1.8;text-align:center}
+.intro .i-fig figcaption b{color:var(--gold-d)}
+.intro .i-foot{padding:clamp(16px,3vw,24px) clamp(18px,3.6vw,34px) clamp(16px,3.2vw,28px)}
+@media(max-width:760px){.intro .i-body{grid-template-columns:1fr}}
+
+/* الآيات القرآنية */
+.ayahs{display:grid;gap:16px}
+.ayah{background:#FFFDF7;border:2px solid var(--gold);border-radius:16px;
+  padding:clamp(18px,3.2vw,28px) clamp(14px,3vw,30px);text-align:center;
+  box-shadow:0 8px 22px rgba(198,161,91,.14)}
+.ayah .txt{font-family:var(--quran);font-size:clamp(18px,3vw,27px);line-height:2.4;
+  color:#3E3A22;font-weight:700}
+.ayah .ref{display:inline-block;margin-top:12px;background:var(--olive-d);color:var(--gold-l);
+  border-radius:999px;padding:4px 16px;font-size:13.5px;font-weight:800;font-family:var(--ui)}
+.src-line{margin-top:16px;text-align:center;font-size:13.5px;color:var(--olive);font-weight:700}
+
+/* الخط الزمني */
+.tl-wrap{margin-top:24px;background:var(--cream);border:2.5px solid var(--gold);
+  border-radius:22px;padding:clamp(18px,3.4vw,32px);box-shadow:0 10px 26px rgba(74,85,46,.09)}
+.tl-wrap h3{text-align:center;color:var(--olive-d);font-size:clamp(17px,2.8vw,26px);line-height:1.7}
+.tl-alert{margin-top:14px;background:linear-gradient(135deg,rgba(198,161,91,.24),rgba(198,161,91,.07));
+  border:1.5px dashed var(--gold);border-radius:14px;padding:12px 16px;text-align:center;
+  font-size:clamp(13.5px,2vw,15.5px);color:var(--olive-d);font-weight:700;line-height:1.95}
+.tl{margin-top:22px;position:relative;display:flex;gap:12px;justify-content:space-between}
+.tl::before{content:'';position:absolute;top:28px;right:8%;left:8%;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-l),var(--gold));border-radius:3px}
+.tl .stp{position:relative;flex:1;min-width:0;background:none;border:none;padding:0;
+  cursor:pointer;font-family:var(--ui);text-align:center}
+.tl .dot{box-sizing:border-box;display:grid;place-items:center;width:56px;height:56px;margin:0 auto;
+  border-radius:50%;background:var(--cream);border:3px solid var(--gold);font-size:24px;
+  position:relative;z-index:1;transition:.2s;box-shadow:0 6px 14px rgba(74,85,46,.16)}
+.tl .stp:hover .dot{transform:translateY(-3px)}
+.tl .stp.on .dot{background:var(--olive-d);border-color:var(--gold)}
+.tl .yr{display:block;margin-top:9px;font-size:13px;font-weight:800;color:var(--gold-d);line-height:1.7}
+.tl .lb{display:block;margin-top:3px;font-size:13.5px;color:var(--olive-d);font-weight:700;line-height:1.8}
+.tl-panel{margin-top:18px;background:var(--beige2);border:1.5px solid var(--gold-l);
+  border-radius:16px;padding:clamp(14px,2.6vw,22px);min-height:100px}
+.tl-panel .tp-t{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;
+  padding:4px 15px;font-weight:800;font-size:14px;margin-bottom:8px}
+.tl-panel p{font-size:clamp(14.5px,2.15vw,17.5px);line-height:2.1;color:var(--ink)}
+.tl-panel .go{margin-top:12px}
+.tl-panel.fade{animation:pop .35s ease}
+@media(max-width:700px){
+  .tl{flex-direction:column;gap:8px}
+  .tl::before{top:6%;bottom:6%;right:27px;left:auto;width:3px;height:auto;
+    background:linear-gradient(180deg,var(--gold),var(--gold-l),var(--gold))}
+  .tl .stp{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;text-align:right}
+  .tl .dot{margin:0}
+  .tl .yr,.tl .lb{margin-top:0;text-align:right}
+}
+
+/* بطاقات: ماذا نتعلم من هذه القصة؟ */
+.lesson{margin-top:20px;background:var(--cream);border:2px solid var(--gold-l);
+  border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(74,85,46,.08)}
+.lesson .l-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  width:100%;border:none;cursor:pointer;font-family:var(--ui);text-align:right;
+  background:linear-gradient(90deg,var(--olive-d),#5D6B3A);color:#F7F2E7;
+  padding:14px clamp(16px,3vw,24px);transition:.2s}
+.lesson .l-head:hover{filter:brightness(1.07)}
+.lesson .l-title{font-weight:800;font-size:clamp(15.5px,2.4vw,21px);color:var(--gold-l)}
+.lesson .l-hint{font-size:13px;background:rgba(198,161,91,.22);border:1px solid var(--gold);
+  color:var(--gold-l);border-radius:999px;padding:4px 14px;font-weight:700;white-space:nowrap}
+.lesson .l-body{max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .5s ease,opacity .4s ease}
+.lesson.open .l-body{max-height:280px;opacity:1}
+.lesson .l-inner{padding:clamp(16px,3vw,26px);text-align:center;
+  background:linear-gradient(135deg,rgba(198,161,91,.18),rgba(198,161,91,.05));
+  border-top:2px dashed var(--gold)}
+.lesson .l-inner .big{font-size:clamp(17px,2.9vw,26px);font-weight:800;color:var(--olive-d);line-height:1.95}
+
+/* السؤال الختامي */
+.think{margin-top:26px;background:linear-gradient(150deg,#4A552E,#3E4826);color:#F7F2E7;
+  border:2.5px solid var(--gold);border-radius:22px;padding:clamp(20px,3.6vw,36px);
+  position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(74,85,46,.28);text-align:center}
+.think::before{content:'؟';position:absolute;top:-14px;left:24px;font-size:104px;
+  color:rgba(198,161,91,.26);font-weight:800;line-height:1}
+.think h3{color:var(--gold-l);font-size:clamp(18px,2.9vw,27px);margin-bottom:14px;position:relative}
+.think .q{font-size:clamp(15.5px,2.4vw,21px);line-height:2.2;color:#F2ECDD;font-weight:700;position:relative}
+.think .reveal{margin-top:18px;background:var(--gold);color:#3E3A22;border:none;border-radius:999px;
+  padding:11px 26px;font-family:var(--ui);font-weight:800;font-size:15.5px;cursor:pointer;
+  transition:.2s;box-shadow:0 8px 18px rgba(198,161,91,.35);position:relative}
+.think .reveal:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.think .ans{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s ease;
+  position:relative}
+.think.open .ans{max-height:300px;opacity:1;margin-top:18px}
+.think .ans-in{background:rgba(198,161,91,.20);border:1.5px solid var(--gold);border-radius:14px;
+  padding:16px 20px;font-size:clamp(15px,2.3vw,19.5px);line-height:2.2;color:#FFFCF5;font-weight:700}
+
+/* ملاحظة الأعداد */
+.stat-note{margin-top:10px;font-size:13.5px;color:var(--olive);text-align:center;line-height:1.95;
+  background:rgba(198,161,91,.10);border:1px dashed var(--gold);border-radius:12px;
+  padding:9px 14px}
+.stat-note b{color:var(--gold-d)}
 </style>
 </head>
 <body>
@@ -510,8 +622,9 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
 
     <div class="hero rv">
       <div class="orn">✦ ✦ ✦</div>
-      <h1>من بيتِ المقدس إلى تبوك</h1>
-      <div class="sub">ثلاثُ قصصٍ خلفَ سورة الروم: هرقل وأبو سفيان · غزوةُ مؤتة · غزوةُ تبوك</div>
+      <h1>من هزيمة الروم إلى تبوك</h1>
+      <div class="sub">محطات من تاريخ الروم في عهد النبي ﷺ</div>
+      <div class="tagline">وعدٌ إلهي · رسالةٌ عالمية · ثباتٌ وتضحية</div>
       <div class="toc">
         <button data-jump="ch1">1 · هرقل وأبو سفيان</button>
         <button data-jump="ch2">2 · غزوة مؤتة</button>
@@ -524,6 +637,73 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
       <p><span class="lead">حين نقرأ سيرة النبي ﷺ، نجد محطتين فارقتين تغيّر فيهما ميزان القوة:</span>
       انتقلت فيهما الدعوة من الدفاع داخل الجزيرة، إلى إثبات الوجود على أبواب أعظم إمبراطورية في ذلك الزمان —
       إمبراطورية الروم. <span class="lead">إنهما غزوة مؤتة وغزوة تبوك… قصتان من الثبات والعبقرية والابتلاء.</span></p>
+    </div>
+
+    <div class="divider rv"><span class="line"></span><span class="st" style="position:static;width:26px;height:26px"></span><span class="line"></span></div>
+
+    <!-- ===== المقدمة التاريخية ===== -->
+    <div class="intro rv" id="intro">
+      <div class="i-head">
+        <div class="i-orn">✦ ✦ ✦</div>
+        <h2>بداية الحكاية كانت قبل الهجرة...</h2>
+      </div>
+      <div class="i-body">
+        <div class="i-txt">
+          <p>كانت الروم دولة نصرانية من أهل الكتاب، وكانت فارس دولة مجوسية. وقد انتصرت فارس على الروم، ففرح مشركو مكة، بينما حزن المسلمون؛ لأن الروم أقرب إليهم من جهة الإيمان بالكتب السماوية.</p>
+          <p>فنزلت أوائل سورة الروم تحمل وعد الله بأن الروم سيغلبون بعد هزيمتهم في بضع سنين.</p>
+          <p>ثم تحقق وعد الله، وعاد النصر للروم، ففرح المؤمنون بنصر الله.</p>
+          <p class="lead">ومن هنا تبدأ رحلتنا مع تاريخ الروم، ثم ننتقل إلى أحداث لاحقة في عهد النبي ﷺ، لنرى كيف تعامل المسلمون مع هذه القوة العظمى.</p>
+        </div>
+        <figure class="i-fig">
+          <img src="img/map.jpg" alt="خريطة الروم والفرس">
+          <figcaption><b>الروم والفرس</b> — البيزنطيون (البنفسجي) والسَّاسانيون (الأصفر) في مطلع القرن السابع الميلادي<br>صورة: Getoryk — CC BY-SA 3.0</figcaption>
+        </figure>
+      </div>
+      <div class="i-foot">
+        <div class="ayahs">
+          <div class="ayah">
+            <div class="txt">﴿غُلِبَتِ الرُّومُ ۝ فِي أَدْنَى الْأَرْضِ وَهُمْ مِنْ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِي بِضْعِ سِنِينَ﴾</div>
+            <span class="ref">[الروم: 2-4]</span>
+          </div>
+          <div class="ayah">
+            <div class="txt">﴿لِلَّهِ الْأَمْرُ مِنْ قَبْلُ وَمِنْ بَعْدُ﴾</div>
+            <span class="ref">[الروم: 4]</span>
+          </div>
+        </div>
+        <div class="src-line">المصدر: تفسير ابن كثير والطبري لسورة الروم.</div>
+      </div>
+    </div>    <div class="divider rv"><span class="line"></span><span class="st" style="position:static;width:26px;height:26px"></span><span class="line"></span></div>
+
+    <!-- ===== الخط الزمني ===== -->
+    <div class="tl-wrap rv" id="timeline">
+      <h3>رحلة عبر الزمن | من نزول الآيات إلى غزوة تبوك</h3>
+      <div class="tl-alert">تنبيه: قصةُ هرقل ومؤتة وتبوك أحداثٌ لاحقةٌ لنزولِ أوائل سورة الروم.</div>
+      <div class="tl">
+        <button class="stp on" type="button" data-tl="t1">
+          <span class="dot">📜</span>
+          <span class="yr">قبل الهجرة</span>
+          <span class="lb">هزيمة الروم ونزول أوائل سورة الروم</span>
+        </button>
+        <button class="stp" type="button" data-tl="t2">
+          <span class="dot">✉️</span>
+          <span class="yr">نحو السنة السادسة للهجرة</span>
+          <span class="lb">رسالة النبي ﷺ إلى هرقل</span>
+        </button>
+        <button class="stp" type="button" data-tl="t3">
+          <span class="dot">⚔️</span>
+          <span class="yr">السنة الثامنة للهجرة</span>
+          <span class="lb">غزوة مؤتة</span>
+        </button>
+        <button class="stp" type="button" data-tl="t4">
+          <span class="dot">🏜️</span>
+          <span class="yr">السنة التاسعة للهجرة</span>
+          <span class="lb">غزوة تبوك</span>
+        </button>
+      </div>
+      <div class="tl-panel" id="tlPanel">
+        <span class="tp-t">قبل الهجرة</span>
+        <p>هزيمةُ الروم على يدِ الفرس، ففرح مشركو مكة وحزن المسلمون لأن الروم أقرب إليهم بالإيمان بالكتب السماوية — ثم نزلت أوائلُ سورة الروم بوعدٍ إلهيٍّ بأن الروم سيغلبون في بضع سنين.</p>
+      </div>
     </div>
 
     <!-- ================= الفصل الأول: هرقل ================= -->
@@ -641,8 +821,16 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
     </div>
 
     <div class="moral rv">
-      <div class="big">فبذلك آثرَ هرقلُ ملكَه على الحق</div>
-      <div class="sm">عرف الحقًّا وشهِد له… ثمّ اختار عرشه — درسٌ لكل من يُقدِّم الدنيا على الآخرة.</div>
+      <div class="big">ظهرت له دلائلُ صدق النبي ﷺ، لكنه لم يُسلم، وآثر البقاء على ملكه</div>
+      <div class="sm">الاتباعُ بعد المعرفة… هو الاختيارُ الحاسم.</div>
+    </div>
+
+    <div class="lesson rv">
+      <button class="l-head" type="button">
+        <span class="l-title">💡 ماذا نتعلم من هذه القصة؟</span>
+        <span class="l-hint">اضغطي للإجابة ▼</span>
+      </button>
+      <div class="l-body"><div class="l-inner"><div class="big">معرفة الحق لا تكفي دون اتباعه.</div></div></div>
     </div>
 
     <!-- ================= الفصل الثاني: مؤتة ================= -->
@@ -659,7 +847,7 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
     <div class="s-card rv">
       <div class="s-txt">
         <h3><span class="dot">1</span> رسولٌ يُقتل في الطريق</h3>
-        <p>أرسل النبي ﷺ <span class="hl">الحارث بن عمير الأزدي</span> برسالته إلى عظيم بصرى، فلقيه <span class="hl">شُراحيل الغسّاني</span> فقتله وهو رسولاً، وسبى معه نساءً من قومه! فكان ذلك إعلان حربٍ صريح.</p>
+        <p>أرسل النبي ﷺ <span class="hl">الحارث بن عمير الأزدي</span> برسالته إلى عظيم بصرى، فلقيه <span class="hl">شُراحيل الغسّاني</span> فقتله وهو رسولاً! فكان ذلك إعلان حربٍ صريح.</p>
         <p>فلم يتردد النبي ﷺ لحظة، بل فتح عليهم بابًا ثالثًا: جهّز جيشًا من <span class="hl">ثلاثة آلاف</span> مقاتل في جمادى الأولى من السنة الثامنة للهجرة.</p>
       </div>
       <figure class="s-fig">
@@ -684,9 +872,10 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
 
     <div class="stats rv">
       <div class="stat hot"><div class="v">3,000</div><div class="k">مسلمٌ في مؤتة</div></div>
-      <div class="stat"><div class="v">200,000</div><div class="k">رومانٌ وحلفاؤهم</div></div>
+      <div class="stat"><div class="v">200 ألف</div><div class="k">جيشُ الروم وحلفاؤهم — في الروايات</div></div>
       <div class="stat"><div class="v">2</div><div class="k">ليلتان من المشورة</div></div>
     </div>
+    <div class="stat-note rv">تذكر بعضُ رواياتِ السيرةِ أعدادًا كبيرةً تصل إلى <b>200 ألف</b> — وهذا عددٌ ورد في الروايات وليس رقمًا قطعيًا.</div>
 
     <div class="bridge rv">
       <p>كان الرومُ قد ساروا في أرضهم حتى بلغوا مؤتة، فوقف المسلمون يتشاورون: هل يكتبون للنبي ﷺ فيطلب المدد، أم يمضون؟
@@ -741,12 +930,20 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
     </div>
 
     <div class="bridge rv">
-      <p>فلما رآهم الروم ظنّوا أن <span class="lead">مددًا جديدًا وصل من المدينة</span>، فدبّ الرعبُ في قلوبهم — فانسحب خالدٌ بالجيشِ بانتظامٍ تامٍّ دون أن يُبَدَ منه رجل، وعاد إلى المدينة وقد سماه النبي ﷺ يومها: <span class="lead">«سيفُ الله المسلول»</span>.</p>
+      <p>فلما رآهم الروم ظنّوا أن <span class="lead">مددًا جديدًا وصل من المدينة</span>، فدبّ الرعبُ في قلوبهم — وانسحب خالد ببقية الجيش انسحابًا منظمًا، وعاد إلى المدينة وقد سماه النبي ﷺ يومها: <span class="lead">«سيفُ الله المسلول»</span>.</p>
     </div>
 
     <div class="moral rv">
       <div class="big">سيفُ الله المسلول</div>
-      <div class="sm">من مناورةٍ ليليةٍ وإنسحابٍ منظّم… ولم يُبَد من الجيش رجل — الانتصارُ بالثبات والحِيلة، لا بالعدد.</div>
+      <div class="sm">من مناورةٍ ليليةٍ وإنسحابٍ منظّم — الانتصارُ بالثباتِ والحِيلة، لا بالعدد.</div>
+    </div>
+
+    <div class="lesson rv">
+      <button class="l-head" type="button">
+        <span class="l-title">💡 ماذا نتعلم من هذه القصة؟</span>
+        <span class="l-hint">اضغطي للإجابة ▼</span>
+      </button>
+      <div class="l-body"><div class="l-inner"><div class="big">الثبات والشجاعة وحسن القيادة.</div></div></div>
     </div>
 
     <!-- ================= الفصل الثالث: تبوك ================= -->
@@ -756,14 +953,14 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
       <div class="inner">
         <span class="cno">3</span>
         <h2>غزوةُ تبوك — غزوةُ العسرة</h2>
-        <div class="when">الأنباء · المسيرة · النفقات · الثلاثة · النصرُ بالرعب</div>
+        <div class="when">الأنباء · المسيرة · النفقات · الثلاثة · الخاتمة</div>
       </div>
     </div>
 
     <div class="s-card rv">
       <div class="s-txt">
         <h3><span class="dot">1</span> الأنباءُ والقرار: مسيرةٌ سبعمئة كيلومتر</h3>
-        <p>بعد مؤتة بعام، وصلت الأخبار أن قيصرَ الروم <span class="hl">هرقل</span> — الذي عرف صدقَ النبي بالأمس واختار ملكَه — قد جمع جيوشًا جرّارة يريد أن يباغتَ المسلمينَ في عقر دارهم.</p>
+        <p>بعد مؤتة بعام، <span class="hl">بلغت المسلمين أخبارٌ عن استعدادِ الرومِ وحلفائهم</span>.</p>
         <p>وقرر النبي ﷺ أن يخرج لملاقاتهم في حدود الشام، في مسافةٍ تقارب <span class="hl">سبعمئة كيلومتر</span>!</p>
       </div>
       <figure class="s-fig">
@@ -822,21 +1019,37 @@ input.name:focus{outline:none;border-bottom-color:var(--gold);background:#fff}
       </figure>
     </div>
 
-    <div class="band rv">🎯 النصرُ بالرعب</div>
+    <div class="band rv">🎯 خاتمةُ الحملة</div>
 
     <div class="stats rv">
       <div class="stat hot"><div class="v">30,000</div><div class="k">أكبرُ جيشٍ قاده النبي ﷺ في حياته</div></div>
       <div class="stat"><div class="v">20</div><div class="k">ليلةً عسكرًا في تبوك</div></div>
-      <div class="stat"><div class="v">0</div><div class="k">قتال — انتصر بالرعب</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">معركةٍ وقعت أثناء الحملة</div></div>
     </div>
 
     <div class="bridge rv">
-      <p>فلما سمع جيشُ الرومَ بزحفِ هذا الجيشِ وهذا الإيمانِ الذي رأوه في مؤتة، <span class="lead">تفرّقوا ولم يجرؤوا على المواجهة</span>! فانتصر المسلمون بالرعبِ دون قتال، وصالح النبي ﷺ أمراءَ الحدود، وعاد إلى المدينةِ مرفوعَ الرأس، وقد مهّد الطريقَ لفتح الشامِ كلِّه.</p>
+      <p><span class="lead">انتهت الحملة دون وقوع معركة، وحققت حضورًا سياسيًا وعسكريًا للمسلمين في المنطقة.</span></p>
     </div>
+
+    <div class="lesson rv">
+      <button class="l-head" type="button">
+        <span class="l-title">💡 ماذا نتعلم من هذه القصة؟</span>
+        <span class="l-hint">اضغطي للإجابة ▼</span>
+      </button>
+      <div class="l-body"><div class="l-inner"><div class="big">الصدق والتضحية والبذل في سبيل الله.</div></div></div>
+    </div>
+
 
     <div class="moral rv">
       <div class="big">ثلاثُ قصصٍ… وسورةٌ واحدة</div>
       <div class="sm">هزيمةٌ تحقَّق بها وعدٌ · وثباتٌ في مؤتة · وابتلاءٌ في تبوك — وكلُّها تُروى لمن تُسمَّع سورةَ الروم.</div>
+    </div>
+
+    <div class="think rv" id="think">
+      <h3>تأملي وتدبري...</h3>
+      <div class="q">«ما الرسالة التي أرادت سورة الروم أن تغرسها في قلوبنا عندما أخبرتنا أن الروم سيغلبون بعد هزيمتهم؟»</div>
+      <button class="reveal" id="thinkBtn" type="button">اكشفي الإجابة</button>
+      <div class="ans"><div class="ans-in">«أن الأمر كله لله، وأن النصر يتقلب بين الناس بأمره، وأن وعد الله حق لا يخلف».</div></div>
     </div>
 
     <div class="credits rv">
@@ -1172,6 +1385,60 @@ document.addEventListener('keydown', e => {
       el.scrollIntoView({behavior:'smooth', block:'start'});
     }
   });
+
+
+  /* الخط الزمني التفاعلي */
+  const TL = {
+    t1:{t:'قبل الهجرة',
+        p:'هزيمةُ الروم على يدِ الفرس، ففرح مشركو مكة وحزن المسلمون لأن الروم أقرب إليهم بالإيمان بالكتب السماوية — ثم نزلت أوائلُ سورة الروم بوعدٍ إلهيٍّ بأن الروم سيغلبون في بضع سنين.'},
+    t2:{t:'نحو السنة السادسة للهجرة',
+        p:'أرسل النبي ﷺ رسالته إلى هرقل عظيم الروم وهو في بيت المقدس، ثمّ جُمع أمامه أبو سفيان فسأله عن النبي ﷺ سبعةَ أسئلة فأتى بأجوبةٍ صادقة شهد بها هرقل… لكنّه آثر البقاء على ملكه.',
+        go:['ch1','انتقلي إلى قصة هرقل ←']},
+    t3:{t:'السنة الثامنة للهجرة',
+        p:'أرسل النبي ﷺ الحارث بن عمير برسالته نحو الشام فقتله غسّانيٌّ عند بصرى — فجهّز المسلمون جيشًا من ثلاثة آلاف وساروا إلى مؤتة في مواجهة جيش الروم وحلفائهم.',
+        go:['ch2','انتقلي إلى قصة مؤتة ←']},
+    t4:{t:'السنة التاسعة للهجرة',
+        p:'بلغت المسلمين أخبارُ استعدادِ الروم وحلفائهم، فخرج النبي ﷺ في جيشٍ من ثلاثين ألفًا في مسيرةٍ تقارب سبعمئة كيلومتر نحو حدود الشام.',
+        go:['ch3','انتقلي إلى قصة تبوك ←']}
+  };
+  const tlBtns = Array.from(document.querySelectorAll('#v-tafsir .tl .stp'));
+  const tlPanel = document.getElementById('tlPanel');
+  if(tlPanel){
+    tlBtns.forEach(b => b.addEventListener('click', () => {
+      const d = TL[b.dataset.tl];
+      if(!d) return;
+      tlBtns.forEach(x => x.classList.toggle('on', x === b));
+      tlPanel.innerHTML = '<span class="tp-t">' + d.t + '</span><p>' + d.p + '</p>' +
+        (d.go ? '<div class="go"><button class="pill link" data-jump="' + d.go[0] + '">' + d.go[1] + '</button></div>' : '');
+      tlPanel.classList.remove('fade');
+      void tlPanel.offsetWidth;
+      tlPanel.classList.add('fade');
+      beep(740, .07, 'sine', .04);
+    }));
+  }
+
+  /* بطاقات الدرس */
+  Array.from(document.querySelectorAll('#v-tafsir .lesson')).forEach(card => {
+    const head = card.querySelector('.l-head');
+    const hint = card.querySelector('.l-hint');
+    if(!head) return;
+    head.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      if(hint) hint.textContent = open ? 'إخفاء ▲' : 'اضغطي للإجابة ▼';
+      beep(open ? 880 : 620, .07, 'sine', .04);
+    });
+  });
+
+  /* السؤال الختامي */
+  const think = document.getElementById('think');
+  const thinkBtn = document.getElementById('thinkBtn');
+  if(think && thinkBtn){
+    thinkBtn.addEventListener('click', () => {
+      const open = think.classList.toggle('open');
+      thinkBtn.textContent = open ? 'إخفاء الإجابة' : 'اكشفي الإجابة';
+      beep(open ? 990 : 600, .09, 'sine', .045);
+    });
+  }
 
   /* ظهور تدريجي عند التمرير */
   const rvs = Array.from(document.querySelectorAll('#v-tafsir .rv'));
